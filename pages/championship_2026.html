@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,55 +10,63 @@
             type="image/x-icon"
             href="/static/images/icon/championship_2026/logo.webp"
         />
-        <!-- Local CSS -->
-        <!-- <link rel="stylesheet" href="static/css/style.css" /> -->
-        <!-- Google icon -->
         <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="preload"
+            href="/static/fonts/barlow-condensed-latin-800-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/static/fonts/barlow-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
         />
         <!-- Font Awesome -->
         <link
             rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-            integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
-            crossorigin="anonymous"
-            referrerpolicy="no-referrer"
+            href="/static/icons/fontawesome-free-7.3.1-web/css/all.min.css"
         />
-
         <!-- Tailwind -->
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-        <!-- Css -->
-        <style>
-            section #parallax {
-                background: url("/static/images/flyer_website_bg.jpg");
-                background-position: center center;
-            }
-        </style>
+        <link rel="stylesheet" href="/static/css/tailwind.css" />
     </head>
-    <body class="bg-white">
+    <body>
         <!-- Navbar -->
-        <nav class="bg-zinc-950/20 fixed w-full top-0 z-100 duration-150">
-            <div class="flex flex-wrap items-center justify-between p-4">
+        <!-- Announcement: Segar Archery Open 2027 (remove after the event) -->
+        <a
+            href="/pages/open_2027.html"
+            class="block bg-brand-yellow text-ink hover:bg-[#ffcf3f]"
+        >
+            <span class="wrap flex min-h-11 items-center justify-center gap-x-2 py-2 text-center text-sm font-semibold">
+                <span class="font-display text-base font-extrabold tracking-[0.02em] uppercase">Segar Archery Open 2027</span>
+                <span class="hidden sm:inline" aria-hidden="true">·</span>
+                <span class="hidden sm:inline">22 - 24 Januari 2027</span>
+                <span class="underline underline-offset-4">Info &amp; daftar</span>
+                <span aria-hidden="true">&rarr;</span>
+            </span>
+        </a>
+        <nav class="sticky top-0 z-100 w-full border-b border-white/10 bg-ink">
+            <div class="wrap flex flex-wrap items-center justify-between py-3">
                 <a
                     href="#"
                     class="flex items-center space-x-3 rtl:space-x-reverse"
                 >
                     <img
                         src="/static/images/icon/championship_2026/logo.webp"
-                        class="h-8"
+                        class="h-10 w-10 object-contain"
                         alt="Segar Archery Logo"
                     />
                     <span
-                        class="self-center text-2xl font-semibold whitespace-nowrap text-white hidden sm:block"
+                        class="hidden font-display text-2xl font-extrabold tracking-[0.02em] whitespace-nowrap text-white uppercase sm:block"
                         >Segar Archery Championship 2026</span
                     >
                 </a>
                 <button
                     data-collapse-toggle="navbar-dropdown"
                     type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+                    class="inline-flex h-12 w-12 items-center justify-center rounded-brand text-white hover:bg-white/10 md:hidden"
                     aria-controls="navbar-dropdown"
                     aria-expanded="false"
                 >
@@ -84,12 +92,12 @@
                     id="navbar-dropdown"
                 >
                     <ul
-                        class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:bg-transparent md:border-none md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0"
+                        class="mt-3 flex flex-col border-t border-white/10 pt-2 md:mt-0 md:flex-row md:gap-7 md:border-0 md:pt-0"
                     >
                         <li>
                             <a
                                 href="#"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-green-700 md:p-0"
+                                class="page-link nav-link text-white! hover:text-brand-yellow!"
                                 aria-current="page"
                                 >Home</a
                             >
@@ -97,14 +105,14 @@
                         <li>
                             <a
                                 href="#informasi"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-green-700 md:p-0"
+                                class="page-link nav-link text-white! hover:text-brand-yellow!"
                                 >Informasi</a
                             >
                         </li>
                         <li>
                             <a
                                 href="#pendaftaran"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-green-700 md:p-0"
+                                class="page-link nav-link text-white! hover:text-brand-yellow!"
                                 aria-current="page"
                                 >Pendaftaran</a
                             >
@@ -115,34 +123,37 @@
         </nav>
 
         <!-- header -->
-        <section class="w-full h-screen" id="header">
-            <div
-                id="parallax"
-                class="bg-cover bg-no-repeat bg-transparent -z-1 fixed w-full h-screen"
-            ></div>
+        <section class="bg-ink" id="header">
+            <img
+                src="/static/images/flyer_website_bg.jpg"
+                alt="Segar Archery Championship 2026"
+                width="1920"
+                height="1080"
+                class="mx-auto block w-full max-w-[1600px]"
+            />
         </section>
 
         <!-- main content -->
-        <section class="w-full bg-white p-5">
+        <section id="main" class="wrap pb-[var(--spacing-section)]">
             <!-- Dokumentasi -->
             <div
                 id="dokumentasi"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-10 font-bold">
+                <h2 class="h-title mb-10 text-center">
                     Dokumentasi
                 </h2>
-                <div class="flex justify-center gap-10 mb-10">
+                <div class="mb-10 flex flex-wrap justify-center gap-3">
                     <a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         DOKUMENTASI</a
                     ><a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         E-SERTIFIKAT
                     </a>
@@ -179,50 +190,50 @@
             <!-- Informasi -->
             <div
                 id="informasi"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-10 font-bold">
+                <h2 class="h-title mb-10 text-center">
                     Informasi
                 </h2>
                 <div
-                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-7xl mx-auto p-5"
+                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3"
                 >
                     <a
                         href="https://drive.google.com/file/d/1-u8of2Icn3orTCELe7Fbuco0tfKsmvnz/view?usp=sharing"
                         target="_blank"
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         TECHNICAL HANDBOOK</a
                     ><a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         DENAH LAYOUT</a
                     ><a
                         href="https://maps.app.goo.gl/khPHjM1fUt1ZhDeX8"
                         target="_blank"
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         LOKASI</a
                     ><a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         IANSEO</a
                     ><a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         NOMOR TARGET - DAY 1</a
                     ><a
                         href=""
                         type="button"
-                        class="text-white bg-yellow-400 hover:bg-yellow-500 focus:outline-none focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-md px-5 py-2.5 sm:px-10 sm:py-5 text-center me-2 mb-2"
+                        class="btn btn-outline"
                     >
                         NOMOR TARGET - DAY 2
                     </a>
@@ -231,50 +242,53 @@
             <!-- Pendaftaran -->
             <div
                 id="pendaftaran"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-10 font-bold">
+                <h2 class="h-title mb-10 text-center">
                     Pendaftaran
                 </h2>
                 <div
-                    class="flex flex-wrap justify-center gap-4 max-w-7xl mx-auto p-5"
+                    class="grid gap-8 sm:grid-cols-3"
                 >
                     <div class="flex flex-col justify-center gap-3">
                         <img
-                            class="w-67 block mx-auto sm:-mb-15"
+                            class="mx-auto block w-56" loading="lazy"
                             src="/static/images/icon/championship_2026/individu.webp"
                             alt="Individu"
                         />
-                        <p class="text-xl text-center font-bold">Individu</p>
+                        <p class="h-card text-center">Individu</p>
                         <a
                             href=""
-                            class="text-white bg-gradient-to-r from-red-300 to-red-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-lg px-5 py-2.5 text-center me-2 mb-2"
+                            class="btn pointer-events-none bg-line text-muted"
+                            aria-disabled="true"
                         >
                             Closed
                         </a>
                     </div>
                     <div class="flex flex-col justify-center gap-3">
                         <img
-                            class="w-67 block mx-auto sm:-mb-15"
+                            class="mx-auto block w-56" loading="lazy"
                             src="/static/images/icon/championship_2026/beregu.webp"
                             alt="Beregu/Mix"
                         />
-                        <p class="text-xl text-center font-bold">Beregu/Mix</p>
+                        <p class="h-card text-center">Beregu/Mix</p>
                         <a
-                            class="text-white bg-gradient-to-r from-red-300 to-red-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-lg px-5 py-2.5 text-center me-2 mb-2"
+                            class="btn pointer-events-none bg-line text-muted"
+                            aria-disabled="true"
                         >
                             Closed
                         </a>
                     </div>
                     <div class="flex flex-col justify-center gap-3">
                         <img
-                            class="w-67 block mx-auto sm:-mb-15"
+                            class="mx-auto block w-56" loading="lazy"
                             src="/static/images/icon/championship_2026/official.webp"
                             alt="Official"
                         />
-                        <p class="text-xl text-center font-bold">Official</p>
+                        <p class="h-card text-center">Official</p>
                         <a
-                            class="text-white bg-gradient-to-r from-red-300 to-red-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-lg px-5 py-2.5 text-center me-2 mb-2"
+                            class="btn pointer-events-none bg-line text-muted"
+                            aria-disabled="true"
                         >
                             Closed
                         </a>
@@ -283,20 +297,20 @@
             </div>
             <!-- Gambar -->
             <div
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5"
+                class="grid gap-4 py-16"
             >
                 <img
-                    class="block mx-auto w-full"
+                    class="mx-auto block w-full" loading="lazy"
                     src="/static/images/icon/championship_2026/flyer_2.webp"
                     alt="Flyer Pendaftaran"
                 />
                 <img
-                    class="block mx-auto"
+                    class="mx-auto block w-full" loading="lazy"
                     src="/static/images/icon/championship_2026/flyer_1.webp"
                     alt="Flyer Detail"
                 />
                 <img
-                    class="block mx-auto"
+                    class="mx-auto block w-full" loading="lazy"
                     src="/static/images/icon/championship_2026/flyer_3.webp"
                     alt="Flyer Kontak"
                 />
@@ -304,16 +318,14 @@
             <!-- Lokasi -->
             <div
                 id="lokasi"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-10 font-bold">
+                <h2 class="h-title mb-10 text-center">
                     Lokasi
                 </h2>
                 <div class="flex gap-5 flex-col items-center">
                     <!-- G-maps -->
-                    <div
-                        class="max-w-2xl bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"
-                    >
+                    <div class="w-full max-w-2xl overflow-hidden rounded-brand border border-line bg-white">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.911147600406!2d106.7213567!3d-6.1426365999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f801bb082fad%3A0x4e6efd150419fb5f!2sLapangan%20Stadion%20Olah%20Raga%20Cendrawasih!5e0!3m2!1sid!2sid!4v1770130242441!5m2!1sid!2sid"
                             width="600"
@@ -322,18 +334,19 @@
                             allowfullscreen=""
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
-                            class="w-full rounded-t-lg"
+                            class="h-80 w-full"
+                            title="Peta Lapangan Stadion Olahraga Cendrawasih"
                         ></iframe>
                         <div class="p-5">
                             <a href="#">
                                 <h5
-                                    class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+                                    class="h-card mb-2"
                                 >
                                     Lapangan Stadion Olahraga Cendrawasih
                                 </h5>
                             </a>
                             <p
-                                class="mb-3 font-normal text-gray-700 dark:text-gray-400"
+                                class="mb-5 text-muted"
                             >
                                 No.22, Jl. Rw. Bengkel No.45, RT.5/RW.7,
                                 Cengkareng Bar., Kecamatan Cengkareng, Kota
@@ -343,7 +356,7 @@
                             <a
                                 href="https://maps.app.goo.gl/khPHjM1fUt1ZhDeX8"
                                 target="_blank"
-                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                                class="btn btn-dark"
                             >
                                 Cek di sini!
                                 <svg
@@ -369,15 +382,15 @@
             <!-- Sponsor -->
             <div
                 id="sponsor"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-10 font-bold">
+                <h2 class="h-title mb-10 text-center">
                     SPONSORSHIP
                 </h2>
 
                 <div class="flex justify-center items-center">
                     <img
-                        class="w-full max-w-4xl rounded-xl object-contain shadow-lg"
+                        class="w-full max-w-4xl rounded-brand object-contain "
                         src="/static/images/icon/championship_2026/prev_sponsor_championship_2026.png"
                         alt="Sponsor Segar Archery Championship 2026"
                     />
@@ -386,56 +399,53 @@
             <!-- Previous Event -->
             <div
                 id="prev_event"
-                class="w-full max-w-6xl overflow-hidden mx-auto min-h-80 my-10 py-5 border-b-2 border-gray-900"
+                class="border-b border-line py-16"
             >
-                <h2 class="uppercase text-center text-3xl mb-5 font-bold">
+                <h2 class="h-title mb-8 text-center">
                     OUR PREVIOUS EVENT
                 </h2>
                 <img
-                    class="block mx-auto mb-5"
+                    class="mx-auto mb-6 block max-h-48" loading="lazy"
                     src="/static/images/icon/championship_2026/open.png"
                     alt="Segar Archery Open 2025"
                 />
-                <h2 class="font-bold text-center">
-                    <button
-                        class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-teal-300 to-lime-300 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-white dark:hover:text-gray-900 focus:ring-4 focus:outline-none focus:ring-lime-200 dark:focus:ring-lime-800"
+                <p class="text-center">
+                    <a
+                        href="https://www.segararcheryopen.com"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-dark"
                     >
-                        <a
-                            href="https://www.segararcheryopen.com"
-                            target="_blank"
-                            class="relative px-5 py-2.5 text-lg transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent"
-                        >
-                            Segar Archery Open 2025
-                        </a>
-                    </button>
-                </h2>
+                        Segar Archery Open 2025
+                    </a>
+                </p>
                 <!-- List foto -->
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <img
-                            class="h-auto max-w-full rounded-lg"
+                            class="h-auto max-w-full rounded-brand" loading="lazy"
                             src="/static/images/icon/championship_2026/pic_1.webp"
                             alt="Picture 1"
                         />
                     </div>
                     <div>
                         <img
-                            class="h-auto max-w-full rounded-lg"
+                            class="h-auto max-w-full rounded-brand" loading="lazy"
                             src="/static/images/icon/championship_2026/pic_2.webp"
                             alt="Picture 2"
                         />
                     </div>
                     <div>
                         <img
-                            class="h-auto max-w-full rounded-lg"
+                            class="h-auto max-w-full rounded-brand" loading="lazy"
                             src="/static/images/icon/championship_2026/pic_3.webp"
                             alt="Picture 3"
                         />
                     </div>
                     <div>
                         <img
-                            class="h-auto max-w-full rounded-lg"
+                            class="h-auto max-w-full rounded-brand" loading="lazy"
                             src="/static/images/icon/championship_2026/pic_4.webp"
                             alt="Picture 4"
                         />
@@ -443,7 +453,7 @@
                 </div>
                 <div>
                     <img
-                        class="h-auto w-full rounded-lg"
+                        class="h-auto w-full rounded-brand"
                         src="/static/images/icon/championship_2026/prev_sponsor.webp"
                         alt="Picture 5"
                     />
@@ -452,153 +462,104 @@
         </section>
 
         <!-- Footer -->
-        <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white">
-            <div class="max-w-7xl mx-auto px-6 py-8">
-                <!-- Brand -->
-                <div class="flex flex-col items-center text-center">
+        <footer class="bg-ink text-white">
+            <div class="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_2fr]">
+                <div>
                     <img
                         src="/static/images/logo_transparant.png"
-                        class="h-12 mb-3"
+                        class="h-14 w-14"
+                        width="56"
+                        height="56"
                         alt="Logo Segar Archery"
+                        loading="lazy"
                     />
-                    <h2 class="text-xl font-bold">Segar Archery School</h2>
-                    <p class="mt-2 text-gray-200 text-sm max-w-md">
+                    <p
+                        class="mt-4 font-display text-3xl font-extrabold uppercase"
+                    >
+                        Segar Archery School
+                    </p>
+                    <p
+                        class="mt-1 font-display text-xl font-bold tracking-[0.04em] text-brand-yellow uppercase"
+                    >
                         Give the best, WIN!!!
                     </p>
-                </div>
-
-                <!-- Links & Contact -->
-                <div
-                    class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left md:max-w-3xl mx-auto"
-                >
-                    <!-- Quick Links -->
-                    <div>
-                        <h3
-                            class="text-lg font-semibold mb-3 text-center md:text-left"
+                    <div class="mt-6 flex gap-2">
+                        <a
+                            href="https://www.tiktok.com/@segararchery"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="TikTok Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Navigation
-                        </h3>
-                        <ul class="space-y-2 text-center md:text-left">
-                            <li>
-                                <a
-                                    href="#"
-                                    class="page-link hover:text-yellow-300 transition"
-                                    >Home</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#informasi"
-                                    class="page-link hover:text-yellow-300 transition"
-                                    >Informasi</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#pendaftaran"
-                                    class="page-link hover:text-yellow-300 transition"
-                                    >Pendaftaran</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact -->
-                    <div>
-                        <h2
-                            class="text-lg font-semibold mb-3 text-center md:text-left"
+                            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://www.instagram.com/segar.archery/"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="Instagram Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Kunjungi Kami
-                        </h2>
-                        <p>
-                            Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
-                            Petukangan Utara,<br />
-                            Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
-                            Ibukota Jakarta 12260.
-                        </p>
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://wa.me/6281285626568"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="WhatsApp Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
+                        >
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Social Media -->
-                <div class="flex justify-center space-x-4 mt-8">
-                    <a
-                        href="https://www.tiktok.com/@segararchery"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-300 transition transform hover:scale-110"
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
                     >
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                    <a
-                        href="https://www.instagram.com/segar.archery/"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-300 transition transform hover:scale-110"
-                    >
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a
-                        href="https://wa.me/6281285626568"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-300 transition transform hover:scale-110"
-                    >
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
+                        Navigation
+                    </h2>
+                    <ul class="mt-3">
+                        <li>
+                            <a href="/#about" class="page-link inline-block py-2 hover:text-brand-yellow">About</a>
+                        </li>
+                        <li>
+                            <a href="/#kelas" class="page-link inline-block py-2 hover:text-brand-yellow">Class/Session</a>
+                        </li>
+                        <li>
+                            <a href="/#coaches" class="page-link inline-block py-2 hover:text-brand-yellow">Coaches</a>
+                        </li>
+                        <li>
+                            <a href="/#contact" class="page-link inline-block py-2 hover:text-brand-yellow">Contact</a>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Bottom -->
-                <div
-                    class="border-t border-white/20 mt-6 pt-4 text-center text-sm text-gray-200"
-                >
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
+                    >
+                        Kunjungi Kami
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-white/90">
+                        Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
+                        Petukangan Utara,<br />
+                        Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
+                        Ibukota Jakarta 12260.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/15">
+                <p class="wrap py-5 text-sm text-muted-dark">
                     © 2025
-                    <span class="font-semibold">Segar Archery School™</span>.
-                    All Rights Reserved.
-                </div>
+                    <span class="font-semibold text-white"
+                        >Segar Archery School™</span
+                    >. All Rights Reserved.
+                </p>
             </div>
         </footer>
         <!-- Flowbite JS -->
-        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-        <!-- js -->
-        <script>
-            let lastScrollTop = 0;
-
-            window.addEventListener(
-                "scroll",
-                () => {
-                    changeNavBg();
-                    parallax();
-                },
-                false,
-            );
-
-            // Change navbar bg
-            function changeNavBg() {
-                const navbar = document.querySelector("nav");
-                const currentScrollTop =
-                    window.pageYOffset || document.documentElement.scrollTop;
-
-                // Check if user scrolled down more than 200px
-                if (currentScrollTop > 100 && lastScrollTop <= 100) {
-                    navbar.setAttribute(
-                        "class",
-                        "bg-blue-900 border-blue-200 fixed w-full top-0 z-100 duration-150",
-                    );
-                }
-
-                // Check if user scrolled back to the top (0px)
-                if (currentScrollTop === 0) {
-                    navbar.setAttribute(
-                        "class",
-                        "bg-zinc-950/20  fixed w-full top-0 z-100 duration-150",
-                    );
-                }
-
-                lastScrollTop = currentScrollTop;
-            }
-
-            // Parallax
-            function parallax() {
-                let parallax = document.getElementById("parallax");
-                parallax.style.top = -(window.pageYOffset / 4) + "px";
-            }
-        </script>
+        <script src="/static/js/bundle.js"></script>
     </body>
 </html>
