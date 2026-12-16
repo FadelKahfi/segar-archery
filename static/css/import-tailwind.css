@@ -1,2 +1,309 @@
 @import "tailwindcss";
 @import "swiper/css/bundle";
+
+/* Fonts: self-hosted Barlow (body) + Barlow Condensed (display) */
+@font-face {
+    font-family: "Barlow";
+    font-weight: 400;
+    font-display: swap;
+    src: url("/static/fonts/barlow-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Barlow";
+    font-weight: 500;
+    font-display: swap;
+    src: url("/static/fonts/barlow-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Barlow";
+    font-weight: 600;
+    font-display: swap;
+    src: url("/static/fonts/barlow-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Barlow";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/static/fonts/barlow-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/static/fonts/barlow-condensed-latin-700-normal.woff2")
+        format("woff2");
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    font-weight: 800;
+    font-display: swap;
+    src: url("/static/fonts/barlow-condensed-latin-800-normal.woff2")
+        format("woff2");
+}
+@font-face {
+    font-family: "Material Symbols Rounded";
+    font-style: normal;
+    src: url("/static/icons/material-symbols/MaterialSymbolsRounded[FILL\,GRAD\,opsz\,wght].woff2")
+        format("woff2");
+}
+
+/* Design tokens — "Lapangan". Red = action, yellow = accent, black/white = base. */
+@theme {
+    --color-brand-red: #d7141a; /* white on red 5.2:1 */
+    --color-brand-red-dark: #b01015;
+    --color-brand-yellow: #ffc20e; /* black on yellow 12:1 — never white on yellow */
+    --color-ink: #0b0b0c;
+    --color-paper: #ffffff;
+    --color-mist: #f4f4f5;
+    --color-line: #e4e4e7;
+    --color-muted: #5c5c63; /* on white 6.6:1 */
+    --color-muted-dark: #a1a1aa; /* on ink 7:1 */
+
+    --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif,
+        sans-serif;
+
+    --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.5rem);
+    --text-display--line-height: 0.92;
+    --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    --text-title--line-height: 0.95;
+    --text-stat: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);
+    --text-stat--line-height: 0.9;
+
+    --radius-brand: 4px;
+    --shadow-lift: 0 12px 24px -12px rgb(11 11 12 / 0.25);
+
+    --spacing-section: clamp(4.5rem, 3rem + 6vw, 7.5rem);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+    }
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-brand-red);
+        outline-offset: 3px;
+    }
+    img {
+        max-width: 100%;
+    }
+}
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+    .section {
+        padding-block: var(--spacing-section);
+    }
+    .eyebrow {
+        @apply inline-flex items-center gap-3 text-sm font-semibold tracking-[0.14em] uppercase text-brand-red;
+    }
+    .eyebrow::before {
+        content: "";
+        @apply h-1 w-6 bg-brand-yellow;
+    }
+    .h-display {
+        @apply font-display text-display font-extrabold uppercase;
+        letter-spacing: 0.005em;
+    }
+    .h-title {
+        @apply font-display text-title font-extrabold uppercase;
+        letter-spacing: 0.01em;
+    }
+    .h-card {
+        @apply font-display text-2xl leading-tight font-bold uppercase;
+        letter-spacing: 0.02em;
+    }
+    .lead {
+        @apply max-w-[65ch] text-lg leading-relaxed text-muted;
+    }
+
+    .btn {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-brand px-6 py-3 text-center font-display text-lg leading-tight font-bold tracking-[0.04em] uppercase transition-[background-color,color,border-color,transform] duration-150 ease-out active:translate-y-px active:scale-[0.98];
+    }
+    .btn-primary {
+        @apply bg-brand-red text-white hover:bg-brand-red-dark;
+    }
+    .btn-dark {
+        @apply bg-ink text-white hover:bg-brand-red;
+    }
+    .btn-outline {
+        @apply border-2 border-ink text-ink hover:bg-ink hover:text-white;
+    }
+    .btn-outline-light {
+        @apply border-2 border-white text-white hover:bg-white hover:text-ink;
+    }
+    .btn .btn-arrow {
+        @apply transition-transform duration-150;
+    }
+    .btn:hover .btn-arrow {
+        transform: translateX(3px);
+    }
+
+    .card {
+        @apply relative flex flex-col overflow-hidden rounded-brand border border-line bg-white transition-[transform,box-shadow] duration-200 ease-out;
+    }
+    .card::before {
+        content: "";
+        @apply absolute inset-x-0 top-0 z-10 h-1 bg-brand-yellow;
+    }
+    .card:hover {
+        @apply -translate-y-0.5 shadow-lift;
+    }
+    .card-media {
+        @apply relative overflow-hidden bg-mist;
+    }
+    .card-media img {
+        @apply h-full w-full object-cover transition-transform duration-500 ease-out;
+    }
+    .card:hover .card-media img {
+        transform: scale(1.03);
+    }
+
+    .chip {
+        @apply inline-flex items-center rounded-brand bg-brand-yellow px-2.5 py-1 text-sm font-semibold text-ink;
+    }
+
+    .field {
+        @apply mt-2 w-full rounded-brand border border-line bg-white px-4 py-3 text-ink placeholder:text-muted focus:border-ink focus:outline-none;
+    }
+    .field:focus-visible {
+        outline: 3px solid var(--color-brand-red);
+        outline-offset: 1px;
+    }
+
+    .nav-link {
+        @apply block py-3 font-display text-lg font-bold tracking-[0.04em] uppercase text-ink transition-colors hover:text-brand-red md:py-2 md:text-base;
+    }
+
+    /* Slider indicators: 24px tap area, bar inside */
+    .slide-dot {
+        @apply relative h-6 w-10 cursor-pointer;
+    }
+    .slide-dot::after {
+        content: "";
+        @apply absolute inset-x-1 top-1/2 h-1 -translate-y-1/2 bg-white/50 transition-colors;
+    }
+    .slide-dot.is-active::after,
+    .slide-dot[aria-current="true"]::after {
+        @apply bg-brand-yellow;
+    }
+    .slide-dot-dark::after {
+        @apply bg-ink/30;
+    }
+    .slide-dot-dark[aria-current="true"]::after {
+        @apply bg-brand-red;
+    }
+
+    /* Focus ring stays visible on the red band */
+    .on-red :focus-visible {
+        outline-color: var(--color-brand-yellow);
+    }
+    .on-red .eyebrow {
+        @apply text-white;
+    }
+
+    /* Hero: one diagonal cut at the bottom edge */
+    .cut-bottom {
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw), 0 100%);
+    }
+}
+
+/* ---------- Motion (static/js/motion.js) ---------- */
+/* Primary press: squash keeps volume, release springs back with a small overshoot. */
+.btn {
+    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-primary:active,
+.btn-dark:active {
+    transform: translateY(1px) scale(1.03, 0.94);
+    transition-duration: 60ms;
+}
+
+/* Reveal: only once JS has armed it, so content never hides without JS. */
+.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 420ms ease-out var(--reveal-delay, 0ms),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.motion-ready [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hero arrow: flies in once and lands with a small overshoot. */
+@keyframes arrow-in {
+    0% {
+        transform: translateX(-28px) scaleX(1.25);
+        opacity: 0;
+    }
+    70% {
+        transform: translateX(3px) scaleX(0.96);
+        opacity: 1;
+    }
+    100% {
+        transform: none;
+    }
+}
+.motion-ready .hero-arrow {
+    transform-origin: right center;
+    animation: arrow-in 640ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0ms !important;
+        animation-duration: 0ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .card:hover,
+    .btn:active,
+    .card:hover .card-media img {
+        transform: none !important;
+    }
+}
+
+/* ---------- Legacy rules still used by markup/JS ---------- */
+#slide-1 {
+    background: url("/static/images/bg.webp");
+    background-size: cover;
+    background-position: center bottom;
+}
+#slide-2 {
+    background: url("/static/images/icon/open_2027/bg_open2027_tmp.webp");
+    background-size: cover;
+    background-position: bottom;
+}
+.material-symbols-rounded {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+}
+.material-icon-fill {
+    font-variation-settings: "FILL" 1;
+}
+#maps-symbol {
+    font-size: 50px;
+}

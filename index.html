@@ -1,71 +1,89 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Segar Archery School</title>
-        <!-- Favicon -->
-        <link rel="icon" type="image/x-icon" href="static/images/favicon.ico" />
-        <!-- Local CSS -->
-        <link rel="stylesheet" href="static/css/style.css" />
-
+        <meta name="description" content="Sekolah panahan di Petukangan Utara, Jakarta Barat. Berdiri sejak 2017, anggota PERPANI Jakarta Barat. Kelas member, akademi, private, per-visit dan fun archery." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Segar Archery School" />
+        <meta property="og:description" content="Sekolah panahan di Petukangan Utara, Jakarta Barat. Berdiri sejak 2017, anggota PERPANI Jakarta Barat. Kelas member, akademi, private, per-visit dan fun archery." />
+        <meta property="og:image" content="https://www.segararcheryschool.com/static/images/share.jpg" />
+        <meta property="og:url" content="https://www.segararcheryschool.com/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#0b0b0c" />
+        <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico" />
+        <link
+            rel="preload"
+            href="/static/fonts/barlow-condensed-latin-800-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/static/fonts/barlow-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
         <!-- Font Awesome -->
         <link
             rel="stylesheet"
             href="/static/icons/fontawesome-free-7.3.1-web/css/all.min.css"
         />
-        <!-- CSS Animation -->
-        <style>
-            @keyframes marquee {
-                0% {
-                    transform: translateX(0%);
-                }
-                100% {
-                    transform: translateX(-50%);
-                }
-            }
-            .animate-marquee {
-                display: flex;
-                width: max-content;
-                animation: marquee 25s linear infinite;
-            }
-        </style>
-
         <!-- Tailwind -->
         <link rel="stylesheet" href="/static/css/tailwind.css" />
     </head>
-    <body class="bg-white dark:bg-gray-900">
+    <body>
+        <a
+            href="#main"
+            class="btn btn-primary fixed top-3 left-3 z-[200] -translate-y-24 focus:translate-y-0"
+            >Lewati ke konten</a
+        >
         <!-- Navbar -->
+        <!-- Announcement: Segar Archery Open 2027 (remove after the event) -->
+        <a
+            href="/pages/open_2027.html"
+            class="block bg-brand-yellow text-ink hover:bg-[#ffcf3f]"
+        >
+            <span class="wrap flex min-h-11 items-center justify-center gap-x-2 py-2 text-center text-sm font-semibold">
+                <span class="font-display text-base font-extrabold tracking-[0.02em] uppercase">Segar Archery Open 2027</span>
+                <span class="hidden sm:inline" aria-hidden="true">·</span>
+                <span class="hidden sm:inline">22 - 24 Januari 2027</span>
+                <span class="underline underline-offset-4">Info &amp; daftar</span>
+                <span aria-hidden="true">&rarr;</span>
+            </span>
+        </a>
         <nav
-            class="bg-blue-600/90 border-blue-200/90 dark:bg-blue-900/90 dark:border-blue-700/90 sticky w-full top-0 z-100 backdrop-blur-lg shadow-sm"
+            class="sticky top-0 z-100 w-full border-b border-line bg-white/95 backdrop-blur-sm"
         >
             <div
-                class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
+                class="wrap flex flex-wrap items-center justify-between py-3"
             >
-                <a
-                    href="/#"
-                    class="flex items-center space-x-3 rtl:space-x-reverse"
-                >
+                <a href="/#" class="flex items-center gap-3">
                     <img
-                        src="static/images/logo_transparant.png"
-                        class="h-8"
+                        src="/static/images/logo_transparant.png"
+                        class="h-10 w-10"
+                        width="40"
+                        height="40"
                         alt="Segar Archery Logo"
                     />
                     <span
-                        class="self-center text-2xl font-semibold whitespace-nowrap text-white hidden sm:block"
+                        class="hidden font-display text-2xl font-extrabold tracking-[0.02em] whitespace-nowrap uppercase lg:block"
                         >Segar Archery School</span
                     >
                 </a>
                 <button
                     data-collapse-toggle="navbar-dropdown"
                     type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-100 rounded-lg md:hidden hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:text-gray-300 dark:hover:bg-blue-800 dark:focus:ring-blue-600"
+                    class="inline-flex h-12 w-12 items-center justify-center rounded-brand text-ink hover:bg-mist md:hidden"
                     aria-controls="navbar-dropdown"
                     aria-expanded="false"
                 >
                     <span class="sr-only">Open main menu</span>
                     <svg
-                        class="w-5 h-5 text-white"
+                        class="h-5 w-5"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -73,8 +91,7 @@
                     >
                         <path
                             stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            stroke-linecap="square"
                             stroke-width="2"
                             d="M1 1h15M1 7h15M1 13h15"
                         />
@@ -85,36 +102,23 @@
                     id="navbar-dropdown"
                 >
                     <ul
-                        class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:bg-transparent md:border-none md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 dark:bg-gray-800 md:dark:bg-transparent dark:border-gray-700 md:dark:border-none"
+                        class="mt-3 flex flex-col border-t border-line pt-2 md:mt-0 md:flex-row md:items-center md:gap-7 md:border-0 md:pt-0"
                     >
                         <li>
                             <a
                                 href="#"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
+                                class="page-link nav-link"
                                 aria-current="page"
                                 >Home</a
                             >
                         </li>
                         <li>
-                            <a
-                                href="https://forms.gle/xzn8dWAqPaP1jZ2g8"
-                                target="_blank"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
-                                aria-current="page"
-                                >Pendaftaran</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="#about"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
+                            <a href="#about" class="page-link nav-link"
                                 >About</a
                             >
                         </li>
                         <li>
-                            <a
-                                href="#kelas"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
+                            <a href="#kelas" class="page-link nav-link"
                                 >Class/Session</a
                             >
                         </li>
@@ -123,11 +127,11 @@
                             <button
                                 id="dropdownNavbarLink"
                                 data-dropdown-toggle="dropdownNavbar"
-                                class="flex items-center justify-between w-full py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-300 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent cursor-pointer transition"
+                                class="nav-link flex w-full cursor-pointer items-center justify-between md:w-auto"
                             >
                                 More
                                 <svg
-                                    class="w-2.5 h-2.5 ms-2.5"
+                                    class="ms-2 h-2.5 w-2.5"
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
@@ -135,8 +139,6 @@
                                 >
                                     <path
                                         stroke="currentColor"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
                                         stroke-width="2"
                                         d="m1 1 4 4 4-4"
                                     />
@@ -145,459 +147,910 @@
                             <!-- Dropdown menu -->
                             <div
                                 id="dropdownNavbar"
-                                class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700 dark:divide-gray-600"
+                                class="z-10 hidden w-60 rounded-brand border border-line bg-white shadow-lift"
                             >
                                 <ul
-                                    class="py-2 text-sm text-gray-700 dark:text-gray-400"
-                                    aria-labelledby="dropdownLargeButton"
+                                    class="py-2 text-base"
+                                    aria-labelledby="dropdownNavbarLink"
                                 >
                                     <li>
                                         <a
                                             href="#coaches"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Coaches</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="#gallery"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Gallery</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="#location"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Location</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="#contact"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Contact</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/data-member.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Data Athlete</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/articles.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Articles</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/championship_2026.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Segar Archery Championship 2026</a
                                         >
                                     </li>
                                 </ul>
                             </div>
                         </li>
+                        <li class="pt-3 pb-2 md:p-0">
+                            <a
+                                href="https://forms.gle/xzn8dWAqPaP1jZ2g8"
+                                target="_blank"
+                                rel="noopener"
+                                class="page-link btn btn-primary w-full md:w-auto md:min-h-11 md:px-5 md:text-base"
+                                >Pendaftaran</a
+                            >
+                        </li>
                     </ul>
                 </div>
             </div>
         </nav>
 
-        <!-- Header -->
-        <section class="bg-gray-900 bg-blend-multiply slide-bg" id="header">
-            <div id="header-slide" class="relative w-full">
-                <!-- Carousel wrapper -->
-                <div class="relative h-screen overflow-hidden rounded-lg">
-                    <!-- Item 2 -->
-                    <div class="hidden duration-1000 ease-in-out" id="slide-1">
-                        <div
-                            class="px-4 mx-auto max-w-screen-xl h-full text-center md:text-left py-24 lg:py-56"
-                        >
-                            <h1
-                                class="mb-4 font-extrabold tracking-tight leading-none text-white text-5xl max-w-full md:max-w-1/2 drop-shadow-md"
-                            >
-                                Selamat datang di website Segar Archery School!
-                            </h1>
-                            <p
-                                class="mb-8 text-lg font-normal text-left text-blue-100 lg:text-xl"
-                            >
-                                Give the best, win!!!
-                            </p>
-                            <br />
-                            <div
-                                class="flex flex-col space-y-4 sm:flex-row justify-start sm:space-y-0 gap-5"
-                            >
-                                <a
-                                    href="https://forms.gle/EqHoHPeVE7PhQjDZ8"
-                                    target="_blank"
-                                    class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition shadow-lg"
-                                >
-                                    <span class="material-symbols-rounded mr-2">
-                                        account_circle
-                                    </span>
-                                    Registrasi
-                                    <svg
-                                        class="w-3.5 h-3.5 ms-2 rtl:rotate-180"
-                                        aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 14 10"
-                                    >
-                                        <path
-                                            stroke="currentColor"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M1 5h12m0 0L9 1m4 4L9 9"
-                                        />
-                                    </svg>
-                                </a>
-                                <a
-                                    href="https://wa.me/6281285626568"
-                                    target="_blank"
-                                    class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition shadow-lg"
-                                >
-                                    Kontak
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Item 2 -->
-                    <div class="hidden duration-1000 ease-in-out" id="slide-2">
-                        <div
-                            class="px-4 mx-auto max-w-screen-xl h-full text-center md:text-left py-24 lg:py-56 relative"
-                        >
-                            <!-- <br /> -->
-                            <div
-                                class="flex flex-row justify-start gap-5 absolute bottom-[13%] left-1/2 -translate-x-1/2"
-                            >
-                                <a
-                                    href="https://www.segararcheryschool.com/pages/open_2027.html"
-                                    target="_blank"
-                                    class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition shadow-lg"
-                                >
-                                    <span class="material-symbols-rounded mr-2">
-                                        account_circle
-                                    </span>
-                                    Registrasi
-                                    <svg
-                                        class="w-3.5 h-3.5 ms-2 rtl:rotate-180"
-                                        aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 14 10"
-                                    >
-                                        <path
-                                            stroke="currentColor"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M1 5h12m0 0L9 1m4 4L9 9"
-                                        />
-                                    </svg>
-                                </a>
-                                <a
-                                    href="https://wa.me/6285717529422"
-                                    target="_blank"
-                                    class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition shadow-lg"
-                                >
-                                    Kontak
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Slider indicators -->
-                <div
-                    class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse"
-                >
-                    <button
-                        id="slide-indicator-1"
-                        type="button"
-                        class="w-3 h-3 rounded-full"
-                        aria-current="true"
-                        aria-label="Slide 1"
-                    ></button>
-                    <button
-                        id="slide-indicator-2"
-                        type="button"
-                        class="w-3 h-3 rounded-full"
-                        aria-current="false"
-                        aria-label="Slide 2"
-                    ></button>
-                </div>
-                <!-- Slider controls -->
-                <button
-                    type="button"
-                    class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none transition duration-300 hover:bg-linear-to-r hover:from-gray-950/50 hover:to-gray-950/0"
-                    id="prev-slide"
-                    onclick="headerSlideCarousel.prev()"
-                >
-                    <span
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none"
-                    >
-                        <svg
-                            class="w-4 h-4 text-white rtl:rotate-180"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 6 10"
-                        >
-                            <path
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M5 1 1 5l4 4"
-                            />
-                        </svg>
-                        <span class="sr-only">Previous</span>
-                    </span>
-                </button>
-                <button
-                    type="button"
-                    class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none transition duration-300 hover:bg-linear-to-l hover:from-gray-950/50 hover:to-gray-950/0"
-                    id="nex-slide"
-                    onclick="headerSlideCarousel.next()"
-                >
-                    <span
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none"
-                    >
-                        <svg
-                            class="w-4 h-4 text-white rtl:rotate-180"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 6 10"
-                        >
-                            <path
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="m1 9 4-4-4-4"
-                            />
-                        </svg>
-                        <span class="sr-only">Next</span>
-                    </span>
-                </button>
-            </div>
-        </section>
-
-        <section
-            class="relative bg-gradient-to-b from-blue-50 via-white to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-20 px-6"
-        >
-            <div
-                class="bg-white max-w-6xl dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-500 block m-auto"
-            >
-                <img src="static/images/backgroundnew.jpg" />
-                <div class="p-6">
-                    <h1
-                        class="text-2xl font-bold text-gray-800 dark:text-white mb-2 text-center"
-                    >
-                        SIGN UP THE CLASS NOW!!!
-                    </h1>
-                    <p
-                        class="text-gray-600 dark:text-gray-400 mb-4 text-center"
-                    >
-                        Click on the link below 👇
-                    </p>
-                    <div class="flex justify-center w-full gap-3">
-                        <a
-                            href="https://forms.gle/EqHoHPeVE7PhQjDZ8"
-                            target="_blank"
-                            class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md"
-                        >
-                            <span>Here!</span>
-                        </a>
-                        <a
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                            class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md"
-                        >
-                            <span>Contact</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="bg-white max-w-6xl dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-500 block m-auto mt-10"
-            >
-                <img src="static/images/jersey.jpg" />
-                <div class="p-6">
-                    <h1
-                        class="text-2xl font-bold text-gray-800 dark:text-white mb-2 text-center"
-                    >
-                        GET YOUR OWN JERSEY NOW!!!
-                    </h1>
-                    <p
-                        class="text-gray-600 dark:text-gray-400 mb-4 text-center"
-                    >
-                        Click on the link below 👇
-                    </p>
-                    <div class="flex justify-center w-full">
-                        <a
-                            href="https://forms.gle/y5QHcLbKQR4EvrMh9"
-                            target="_blank"
-                            class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition shadow-md"
-                        >
-                            <span>Here!</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Us Redesigned -->
-        <section
-            class="relative bg-gradient-to-b from-blue-50 via-white to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-20"
-            id="about"
-        >
-            <div class="max-w-6xl mx-auto px-6 lg:px-8">
-                <!-- Title -->
-                <div class="text-center mb-16">
-                    <span
-                        class="inline-flex items-center px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full dark:bg-blue-800 dark:text-blue-200"
-                    >
-                        🌍 Tentang Kami
-                    </span>
-                    <h1
-                        class="mt-4 text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white"
-                    >
-                        Segar Archery School
-                    </h1>
-                    <p
-                        class="mt-4 max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
-                    >
-                        Segar Archery School adalah tempat atau klub panahan
-                        yang berlokasi di Jakarta Barat. Didirikan pada tahun
-                        2017 dan menyediakan arena panahan terbuka untuk umum
-                        setiap hari.
-                    </p>
-                </div>
-
-                <!-- Timeline Style -->
-                <div
-                    class="relative border-l border-blue-300 dark:border-blue-700 ml-6 space-y-12"
-                >
-                    <!-- About Company -->
-                    <div class="relative pl-10">
-                        <span
-                            class="absolute left-0 top-1 w-8 h-8 bg-blue-600 text-white flex items-center justify-center rounded-full shadow-lg"
-                            >🏢</span
-                        >
-                        <h3
-                            class="text-xl font-bold text-gray-800 dark:text-white"
-                        >
-                            Siapa Kami?
-                        </h3>
-                        <p class="mt-2 text-gray-600 dark:text-gray-400">
-                            Kami adalah komunitas dan sekolah memanah yang
-                            berdedikasi, menawarkan fasilitas lapangan panahan
-                            setiap hari di Jakarta Barat.
-                        </p>
-                    </div>
-
-                    <!-- Card -->
-                    <div class="relative pl-10">
-                        <span
-                            class="absolute left-0 top-1 w-8 h-8 bg-indigo-500 text-white flex items-center justify-center rounded-full shadow-lg"
-                            >👁️</span
-                        >
-                        <div
-                            class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-2xl hover:-translate-y-1 transition duration-500"
-                        >
-                            <h3
-                                class="text-2xl font-extrabold text-gray-800 dark:text-white mb-3"
-                            >
-                                Komitmen Kami
-                            </h3>
-                            <p
-                                class="text-gray-600 dark:text-gray-400 leading-relaxed"
-                            >
-                                Segar Archery School resmi berdiri sebagai badan
-                                hukum pada tahun 2019 dengan pengesahan dari
-                                Menteri Hukum dan HAM Republik Indonesia melalui
-                                <span class="font-semibold text-blue-600"
-                                    >Surat Keputusan Nomor
-                                    0004564.AH.01.07.</span
-                                >
-                                Segar Archery School juga sejak 2022 telah
-                                mendapatkan
-                                <span class="font-semibold text-blue-600"
-                                    >SK Keanggotaan PERPANI Jakarta Barat Nomor:
-                                    003/SK/PERPANI-JB/VI/2022.</span
-                                >
-                                Sejak awal berdirinya, Segar Archery School
-                                berkomitmen untuk menjadi wadah pembinaan
-                                panahan yang profesional dan berkelanjutan.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Social Media -->
-        <section class="pt-0!">
-            <div class="max-w-6xl mx-auto px-6 lg:px-8">
-                <!-- Title -->
-                <div class="text-center mb-16">
-                    <span
-                        class="inline-flex items-center px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full dark:bg-blue-800 dark:text-blue-200"
-                    >
-                        Follow pls :)
-                    </span>
-                    <h1
-                        class="mt-4 text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white margin"
-                    >
-                        Our Social Media
-                    </h1>
-                </div>
-            </div>
-            <div class="max-w-[900px] block m-auto w-full">
-                <div
-                    id="default-carousel"
-                    class="relative w-full"
-                    data-carousel="static"
-                >
+        <main id="main">
+            <!-- Header -->
+            <section class="relative z-10 bg-ink cut-bottom" id="header">
+                <div id="header-slide" class="relative w-full">
+                    <!-- Carousel wrapper -->
                     <div
-                        class="relative h-[1000px] overflow-hidden rounded-lg bg-gray-50 w-full shadow-inner"
+                        class="relative h-[calc(100svh-4rem)] min-h-[34rem] overflow-hidden"
                     >
-                        <div data-carousel-item>
+                        <!-- Item 1 -->
+                        <div
+                            class="hidden duration-700 ease-in-out"
+                            id="slide-1"
+                        >
                             <div
-                                class="mx-auto max-w-md h-full flex items-center justify-center"
+                                class="absolute inset-0 bg-ink/55"
+                                aria-hidden="true"
+                            ></div>
+                            <div
+                                class="wrap relative flex h-full flex-col justify-end pb-[calc(5vw+4rem)] md:justify-center md:pb-0"
                             >
-                                <blockquote
-                                    class="tiktok-embed w-full scale-100 md:scale-150"
-                                    cite="https://www.tiktok.com/@segararchery"
-                                    data-unique-id="segararchery"
-                                    data-embed-type="creator"
+                                <h1
+                                    class="h-display max-w-[14ch] text-white lg:max-w-[20ch]"
+                                    data-reveal
                                 >
-                                    <section>
-                                        <a
-                                            target="_blank"
-                                            href="https://www.tiktok.com/@segararchery?refer=creator_embed"
-                                            >@segararchery</a
+                                    Selamat datang di website Segar Archery
+                                    School!
+                                </h1>
+                                <p
+                                    class="mt-5 flex items-center gap-4 font-display text-2xl font-bold tracking-[0.04em] text-brand-yellow uppercase"
+                                    data-reveal
+                                >
+                                    <svg
+                                        class="hero-arrow h-4 w-16 shrink-0"
+                                        viewBox="0 0 64 16"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M0 8h56"
+                                            stroke="currentColor"
+                                            stroke-width="2.5"
+                                        />
+                                        <path
+                                            d="M50 2l8 6-8 6"
+                                            stroke="currentColor"
+                                            stroke-width="2.5"
+                                        />
+                                        <path
+                                            d="M2 3l5 5-5 5M8 3l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        />
+                                    </svg>
+                                    Give the best, win!!!
+                                </p>
+                                <div
+                                    class="mt-8 flex flex-col gap-3 sm:flex-row"
+                                    data-reveal
+                                >
+                                    <a
+                                        href="https://forms.gle/EqHoHPeVE7PhQjDZ8"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn btn-primary"
+                                    >
+                                        Registrasi
+                                        <span class="btn-arrow" aria-hidden="true"
+                                            >→</span
                                         >
-                                    </section>
-                                </blockquote>
-                                <script
-                                    async
-                                    src="https://www.tiktok.com/embed.js"
-                                ></script>
+                                    </a>
+                                    <a
+                                        href="https://wa.me/6281285626568"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn btn-outline-light"
+                                    >
+                                        Kontak
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <!-- Item 2 -->
                         <div
-                            data-carousel-item
-                            class="flex justify-center pt-10"
+                            class="hidden duration-700 ease-in-out"
+                            id="slide-2"
                         >
+                            <div
+                                class="wrap relative h-full"
+                            >
+                                <div
+                                    class="absolute inset-x-5 bottom-[calc(5vw+2.75rem)] flex flex-col justify-center gap-3 sm:inset-x-8 sm:flex-row"
+                                >
+                                    <a
+                                        href="https://www.segararcheryschool.com/pages/open_2027.html"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn btn-primary"
+                                    >
+                                        Registrasi
+                                        <span class="btn-arrow" aria-hidden="true"
+                                            >→</span
+                                        >
+                                    </a>
+                                    <a
+                                        href="https://wa.me/6285717529422"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn bg-white text-ink hover:bg-brand-yellow"
+                                    >
+                                        Kontak
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slider indicators -->
+                    <div
+                        class="absolute bottom-[calc(5vw+0.25rem)] left-1/2 z-30 flex -translate-x-1/2 gap-1"
+                    >
+                        <button
+                            id="slide-indicator-1"
+                            type="button"
+                            class="slide-dot"
+                            aria-current="true"
+                            aria-label="Slide 1"
+                        ></button>
+                        <button
+                            id="slide-indicator-2"
+                            type="button"
+                            class="slide-dot"
+                            aria-current="false"
+                            aria-label="Slide 2"
+                        ></button>
+                    </div>
+                    <!-- Slider controls -->
+                    <button
+                        type="button"
+                        class="group absolute start-0 top-1/2 z-30 hidden -translate-y-1/2 cursor-pointer p-4 md:block"
+                        id="prev-slide"
+                        onclick="headerSlideCarousel.prev()"
+                    >
+                        <span
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-brand bg-ink/60 text-white transition-colors group-hover:bg-brand-red"
+                        >
+                            <svg
+                                class="h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 6 10"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    d="M5 1 1 5l4 4"
+                                />
+                            </svg>
+                            <span class="sr-only">Previous</span>
+                        </span>
+                    </button>
+                    <button
+                        type="button"
+                        class="group absolute end-0 top-1/2 z-30 hidden -translate-y-1/2 cursor-pointer p-4 md:block"
+                        id="nex-slide"
+                        onclick="headerSlideCarousel.next()"
+                    >
+                        <span
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-brand bg-ink/60 text-white transition-colors group-hover:bg-brand-red"
+                        >
+                            <svg
+                                class="h-4 w-4"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 6 10"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    d="m1 9 4-4-4-4"
+                                />
+                            </svg>
+                            <span class="sr-only">Next</span>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Fakta singkat (diambil dari teks Tentang Kami) -->
+            <section class="relative -mt-[5vw] bg-ink pt-[calc(5vw+3.5rem)] pb-14 text-white" aria-label="Fakta Segar Archery School">
+                <dl class="wrap grid grid-cols-1 gap-8 sm:grid-cols-3">
+                    <div class="flex flex-col-reverse border-l-4 border-brand-yellow pl-5" data-reveal>
+                        <dt class="mt-2 text-muted-dark">Berdiri</dt>
+                        <dd class="font-display text-stat font-extrabold text-brand-yellow" data-count="2017">2017</dd>
+                    </div>
+                    <div class="flex flex-col-reverse border-l-4 border-brand-yellow pl-5" data-reveal>
+                        <dt class="mt-2 text-muted-dark">Berbadan hukum</dt>
+                        <dd class="font-display text-stat font-extrabold text-brand-yellow" data-count="2019">2019</dd>
+                    </div>
+                    <div class="flex flex-col-reverse border-l-4 border-brand-yellow pl-5" data-reveal>
+                        <dt class="mt-2 text-muted-dark">Anggota PERPANI Jakarta Barat</dt>
+                        <dd class="font-display text-stat font-extrabold text-brand-yellow" data-count="2022">2022</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Daftar & Jersey -->
+            <section class="section bg-paper">
+                <div class="wrap grid gap-6 md:grid-cols-2">
+                    <article class="card" data-reveal>
+                        <div class="card-media aspect-video">
+                            <img
+                                src="/static/images/backgroundnew.jpg"
+                                alt="Foto bersama anggota Segar Archery School"
+                                width="1920"
+                                height="1080"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="flex flex-1 flex-col items-start p-6 sm:p-8">
+                            <h2 class="h-card text-3xl">
+                                SIGN UP THE CLASS NOW!!!
+                            </h2>
+                            <p class="mt-2 text-muted">
+                                Click on the link below 👇
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-3">
+                                <a
+                                    href="https://forms.gle/EqHoHPeVE7PhQjDZ8"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn btn-primary"
+                                >
+                                    <span>Here!</span>
+                                    <span class="btn-arrow" aria-hidden="true">→</span>
+                                </a>
+                                <a
+                                    href="https://wa.me/6281285626568"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn btn-outline"
+                                >
+                                    <span>Contact</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card" data-reveal>
+                        <div class="card-media aspect-video bg-white">
+                            <img
+                                src="/static/images/jersey.jpg"
+                                alt="Desain jersey Segar Archery"
+                                width="1920"
+                                height="1080"
+                                loading="lazy"
+                                class="object-contain!"
+                            />
+                        </div>
+                        <div class="flex flex-1 flex-col items-start p-6 sm:p-8">
+                            <h2 class="h-card text-3xl">
+                                GET YOUR OWN JERSEY NOW!!!
+                            </h2>
+                            <p class="mt-2 text-muted">
+                                Click on the link below 👇
+                            </p>
+                            <div class="mt-6">
+                                <a
+                                    href="https://forms.gle/y5QHcLbKQR4EvrMh9"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn btn-dark"
+                                >
+                                    <span>Here!</span>
+                                    <span class="btn-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- About -->
+            <!-- Segar Archery Open 2027 highlight -->
+            <section id="open-2027" class="section bg-ink text-white" aria-labelledby="open-2027-title">
+                <div class="wrap grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+                    <img
+                        src="/static/images/icon/open_2027/open2027_logo.PNG"
+                        alt="Logo Segar Archery Open 2027"
+                        width="1080"
+                        height="1080"
+                        loading="lazy"
+                        class="mx-auto w-56 sm:w-72 md:w-full md:max-w-sm"
+                        data-reveal
+                    />
+                    <div data-reveal>
+                        <h2 id="open-2027-title" class="h-title">
+                            Segar Archery Open 2027
+                        </h2>
+                        <p class="mt-4 font-display text-2xl font-bold tracking-[0.02em] text-brand-yellow uppercase">
+                            22 - 24 Januari 2027
+                        </p>
+                        <p class="mt-1 text-muted-dark">
+                            Stadion Lapangan Olahraga Cendrawasih, Jakarta Barat
+                        </p>
+                        <p id="open-countdown" class="mt-6 hidden font-display text-xl font-bold uppercase" aria-live="polite"></p>
+                        <dl class="mt-8 grid max-w-md grid-cols-2 gap-6">
+                            <div class="flex flex-col-reverse border-l-4 border-brand-yellow pl-4">
+                                <dt class="text-sm text-muted-dark">Peserta event sebelumnya</dt>
+                                <dd class="font-display text-5xl font-extrabold text-white">±600</dd>
+                            </div>
+                            <div class="flex flex-col-reverse border-l-4 border-brand-yellow pl-4">
+                                <dt class="text-sm text-muted-dark">Klub panahan berpartisipasi</dt>
+                                <dd class="font-display text-5xl font-extrabold text-white">±40</dd>
+                            </div>
+                        </dl>
+                        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+                            <a href="/pages/open_2027.html#pendaftaran" class="btn btn-primary btn-arrow">
+                                Daftar Sekarang <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1Y-jXY1DgZmudSSe9MdudUq3N8yThvJwo/view?usp=drive_link" target="_blank" rel="noopener" class="btn btn-outline-light">
+                                Technical Handbook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section bg-mist" id="about">
+                <div class="wrap grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+                    <div data-reveal>
+                        <span class="eyebrow">Tentang Kami</span>
+                        <h2 class="h-title mt-4">Segar Archery School</h2>
+                        <p class="lead mt-5">
+                            Segar Archery School adalah tempat atau klub panahan
+                            yang berlokasi di Jakarta Barat. Didirikan pada
+                            tahun 2017 dan menyediakan arena panahan terbuka
+                            untuk umum setiap hari.
+                        </p>
+                    </div>
+
+                    <div class="grid gap-10">
+                        <div class="grid grid-cols-[auto_1fr] gap-5" data-reveal>
+                            <span
+                                class="font-display text-4xl leading-none font-extrabold text-brand-red"
+                                aria-hidden="true"
+                                >01</span
+                            >
+                            <div>
+                                <h3 class="h-card">Siapa Kami?</h3>
+                                <p class="mt-2 text-muted">
+                                    Kami adalah komunitas dan sekolah memanah
+                                    yang berdedikasi, menawarkan fasilitas
+                                    lapangan panahan setiap hari di Jakarta
+                                    Barat.
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            class="grid grid-cols-[auto_1fr] gap-5 border-t border-line pt-10"
+                            data-reveal
+                        >
+                            <span
+                                class="font-display text-4xl leading-none font-extrabold text-brand-red"
+                                aria-hidden="true"
+                                >02</span
+                            >
+                            <div>
+                                <h3 class="h-card">Komitmen Kami</h3>
+                                <p class="mt-2 leading-relaxed text-muted">
+                                    Segar Archery School resmi berdiri sebagai
+                                    badan hukum pada tahun 2019 dengan
+                                    pengesahan dari Menteri Hukum dan HAM
+                                    Republik Indonesia melalui
+                                    <span class="font-semibold text-ink"
+                                        >Surat Keputusan Nomor
+                                        0004564.AH.01.07.</span
+                                    >
+                                    Segar Archery School juga sejak 2022 telah
+                                    mendapatkan
+                                    <span class="font-semibold text-ink"
+                                        >SK Keanggotaan PERPANI Jakarta Barat
+                                        Nomor: 003/SK/PERPANI-JB/VI/2022.</span
+                                    >
+                                    Sejak awal berdirinya, Segar Archery School
+                                    berkomitmen untuk menjadi wadah pembinaan
+                                    panahan yang profesional dan berkelanjutan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class/Session -->
+            <section id="kelas" class="section bg-paper">
+                <div class="wrap">
+                    <div class="max-w-3xl" data-reveal>
+                        <h2 class="h-title">Kelas dan Sesi</h2>
+                        <p class="lead mt-5">
+                            Kami menyediakan beberapa kelas, seperti kelas
+                            member dan akademi. Serta, beberapa sesi, seperti
+                            sesi per-visit dan sesi private. Kami juga baru
+                            menyediakan member lapangan loh! Yuk buruan hubungi
+                            kontak WA kami jika ingin mendaftar member lapangan!
+                        </p>
+                    </div>
+
+                    <div
+                        class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                    >
+                        <!-- Card Member -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/member.JPG"
+                                    alt="Kelas Member"
+                                    width="1022"
+                                    height="767"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Kelas Member</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Jadwal<br />
+                                    Sabtu: 07:30 - 11:30<br />
+                                    Ahad: 07:30 - 11:30
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Rp500,000/bulan - 8 Sessions (Extend 1 Session 50rb)
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Kelas%20Member."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card Akademi -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/akademi.jpg"
+                                    alt="Kelas Akademi"
+                                    width="1044"
+                                    height="587"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Kelas Akademi</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Jadwal<br />
+                                    Jum'at: 15:00 - 17:30<br />
+                                    Sabtu: 07:30 - 11:30<br />
+                                    Ahad: 07:30 - 11:30
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Rp600,000/bulan - 12 Sessions (Extend 1 Session 50rb)
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Kelas%20Akademi."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card Pervisit -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/pervisit.jpg"
+                                    alt="Sesi Pervisit"
+                                    width="1017"
+                                    height="1356"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Sesi Per-visit</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Bisa tentukan waktu latihannya dengan
+                                    koordinasi melalui WA ya ^^
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Pinjam alat: 1 jam 60rb dan 2 jam 100rb<br /> Alat sendiri: 1 jam 40rb dan 2 jam 70rb
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Sesi%20Per-visit."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card Private -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/private.jpg"
+                                    alt="Sesi Private"
+                                    width="1000"
+                                    height="750"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Sesi Private</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Bisa tentukan waktu latihannya dengan
+                                    koordinasi melalui WA ya ^^
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Rp250,000/sesi latihan
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Sesi%20Private."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Member Lapangan -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/member_lapangan.webp"
+                                    alt="Member Lapangan"
+                                    width="3520"
+                                    height="1980"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Member Lapangan</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Bisa latihan setiap hari!
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Rp600,000/bulan
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Member%20Lapangan."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Fun Archery -->
+                        <article class="card" data-reveal>
+                            <div class="card-media aspect-[4/3]">
+                                <img
+                                    src="/static/images/fun_archery.webp"
+                                    alt="Fun Archery"
+                                    width="3520"
+                                    height="1980"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="h-card">Fun Archery</h3>
+                                <p class="mt-3 flex-1 leading-relaxed text-muted">
+                                    Bisa pilih salah satu jadwal!<br />
+                                    Jum'at: 15:00 - 17:30<br />
+                                    Sabtu: 07:30 - 11:30<br />
+                                    Ahad: 07:30 - 11:30
+                                </p>
+                                <p class="mt-5 border-t border-line pt-4 font-semibold leading-snug text-ink">
+                                    Rp300,000/bulan (Extend 1 Session 50rb)
+                                </p>
+                                <a
+                                    class="btn btn-primary btn-arrow mt-4 w-full"
+                                    href="https://wa.me/6281285626568?text=Halo%20Segar%20Archery%2C%20saya%20mau%20tanya%20Fun%20Archery."
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                                    Tanya via WhatsApp
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coaches -->
+            <section id="coaches" class="section bg-ink text-white">
+                <div class="wrap" data-reveal>
+                    <h2 class="h-title">Coaches</h2>
+                    <p class="mt-4 text-lg text-muted-dark">
+                        Kami bangga memiliki coaches terbaik!
+                    </p>
+                </div>
+                <!-- Geser horizontal (tanpa auto-scroll) -->
+                <div class="wrap mt-10">
+                    <div id="coach-swiper" class="swiper" aria-label="Foto coaches">
+                        <ul id="list-coach" class="swiper-wrapper"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section id="gallery" class="section bg-paper">
+                <div class="wrap">
+                    <div data-reveal>
+                        <h2 class="h-title">Dokumentasi</h2>
+                        <p class="lead mt-4">
+                            Koleksi momen terbaik &amp; dokumentasi di Segar
+                            Archery School.
+                        </p>
+                    </div>
+                    <div
+                        id="gallery-grid"
+                        class="mt-10 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"
+                    >
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_1.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 1"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_2.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 2"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_3.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 3"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_4.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 4"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_5.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 5"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_6.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 6"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_7.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 7"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_8.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 8"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_9.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 9"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_10.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 10"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_11.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 11"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="card-media group aspect-[3/4] rounded-brand">
+                            <img
+                                src="/static/images/gallery_segar/foto_12.jpg"
+                                alt="Dokumentasi kegiatan Segar Archery School 12"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location -->
+            <section id="location" class="section bg-mist">
+                <div class="wrap">
+                    <div data-reveal>
+                        <h2 class="h-title">Lokasi</h2>
+                        <p class="lead mt-4 max-w-2xl">
+                            Kunjungi kantor pusat &amp; field office kami untuk
+                            pelayanan langsung dan konsultasi.
+                        </p>
+                    </div>
+
+                    <div
+                        class="mt-10 grid overflow-hidden rounded-brand border border-line bg-white lg:grid-cols-[3fr_2fr]"
+                        data-reveal
+                    >
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4937.9751433020365!2d106.72218799999999!3d-6.142938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7b869dedbf9%3A0xa0e1674f66820a0!2sSegar%20Archery%20School%20%2F%20Sekolah%20Memanah%20Segar!5e1!3m2!1sid!2sid!4v1774755796031!5m2!1sid!2sid"
+                            class="h-80 w-full lg:h-full lg:min-h-96"
+                            style="border: 0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            title="Peta lokasi Segar Archery School"
+                        ></iframe>
+                        <div class="flex flex-col items-start p-6 sm:p-8">
+                            <span class="chip">Segar Archery School</span>
+                            <h3 class="h-card mt-5">Segar Archery School</h3>
+                            <p class="mt-3 text-muted">
+                                Bambu Larangan Pengasingan, RT.9/RW.8,
+                                Kalideres, Kec. Kalideres, Kota Jakarta Barat,
+                                Daerah Khusus Ibukota Jakarta 11730.
+                            </p>
+                            <a
+                                href="https://maps.app.goo.gl/N33qVMf3f66VcBWZA"
+                                target="_blank"
+                                rel="noopener"
+                                class="btn btn-dark mt-6"
+                            >
+                                <span
+                                    class="material-symbols-rounded"
+                                    aria-hidden="true"
+                                    >map</span
+                                >
+                                <span>Lihat di Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Media -->
+            <section class="section bg-paper">
+                <div class="wrap" data-reveal>
+                    <span class="eyebrow">Follow pls :)</span>
+                    <h2 class="h-title mt-4">Our Social Media</h2>
+                </div>
+                <div class="wrap mt-10">
+                    <div
+                        id="default-carousel"
+                        class="relative mx-auto w-full max-w-[900px]"
+                        data-carousel="static"
+                    >
+                        <div
+                            class="relative h-[760px] w-full overflow-hidden rounded-brand border border-line bg-mist md:h-[1000px]"
+                        >
+                            <div data-carousel-item>
+                                <div
+                                    class="mx-auto flex h-full max-w-md items-center justify-center"
+                                >
+                                    <blockquote
+                                        class="tiktok-embed w-full scale-100 md:scale-150"
+                                        cite="https://www.tiktok.com/@segararchery"
+                                        data-unique-id="segararchery"
+                                        data-embed-type="creator"
+                                    >
+                                        <section>
+                                            <a
+                                                target="_blank"
+                                                href="https://www.tiktok.com/@segararchery?refer=creator_embed"
+                                                >@segararchery</a
+                                            >
+                                        </section>
+                                    </blockquote>
+                                    <script
+                                        async
+                                        src="https://www.tiktok.com/embed.js"
+                                    ></script>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div
+                                data-carousel-item
+                                class="flex justify-center pt-10"
+                            >
                             <blockquote
                                 class="instagram-media"
                                 data-instgrm-permalink="https://www.instagram.com/p/DSUv6Gnkt4x/?utm_source=ig_embed&amp;utm_campaign=loading"
@@ -911,557 +1364,133 @@
                                 async
                                 src="//www.instagram.com/embed.js"
                             ></script>
+                            </div>
                         </div>
-                    </div>
-                    <!-- Slider indicators -->
-                    <div
-                        class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse"
-                    >
+                        <!-- Slider indicators -->
+                        <div
+                            class="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 gap-1"
+                        >
+                            <button
+                                type="button"
+                                class="slide-dot slide-dot-dark"
+                                aria-current="true"
+                                aria-label="Slide 1"
+                                data-carousel-slide-to="0"
+                            ></button>
+                            <button
+                                type="button"
+                                class="slide-dot slide-dot-dark"
+                                aria-current="false"
+                                aria-label="Slide 2"
+                                data-carousel-slide-to="1"
+                            ></button>
+                        </div>
+                        <!-- Slider controls -->
                         <button
                             type="button"
-                            class="w-3 h-3 rounded-full"
-                            aria-current="true"
-                            aria-label="Slide 1"
-                            data-carousel-slide-to="0"
-                        ></button>
+                            class="group absolute start-0 top-1/2 z-30 -translate-y-1/2 cursor-pointer p-2"
+                            data-carousel-prev
+                        >
+                            <span
+                                class="inline-flex h-12 w-12 items-center justify-center rounded-brand bg-ink text-white transition-colors group-hover:bg-brand-red"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 6 10"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        d="M5 1 1 5l4 4"
+                                    />
+                                </svg>
+                                <span class="sr-only">Previous</span>
+                            </span>
+                        </button>
                         <button
                             type="button"
-                            class="w-3 h-3 rounded-full"
-                            aria-current="false"
-                            aria-label="Slide 2"
-                            data-carousel-slide-to="1"
-                        ></button>
-                    </div>
-                    <!-- Slider controls -->
-                    <button
-                        type="button"
-                        class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                        data-carousel-prev
-                    >
-                        <span
-                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none"
+                            class="group absolute end-0 top-1/2 z-30 -translate-y-1/2 cursor-pointer p-2"
+                            data-carousel-next
                         >
-                            <svg
-                                class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180"
-                                aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 6 10"
+                            <span
+                                class="inline-flex h-12 w-12 items-center justify-center rounded-brand bg-ink text-white transition-colors group-hover:bg-brand-red"
                             >
-                                <path
-                                    stroke="currentColor"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M5 1 1 5l4 4"
-                                />
-                            </svg>
-                            <span class="sr-only">Previous</span>
-                        </span>
-                    </button>
-                    <button
-                        type="button"
-                        class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                        data-carousel-next
-                    >
-                        <span
-                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none"
-                        >
-                            <svg
-                                class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180"
-                                aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 6 10"
-                            >
-                                <path
-                                    stroke="currentColor"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="m1 9 4-4-4-4"
-                                />
-                            </svg>
-                            <span class="sr-only">Next</span>
-                        </span>
-                    </button>
+                                <svg
+                                    class="h-4 w-4"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 6 10"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        d="m1 9 4-4-4-4"
+                                    />
+                                </svg>
+                                <span class="sr-only">Next</span>
+                            </span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Class/Session -->
-        <section
-            id="kelas"
-            class="py-20 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800"
-        >
-            <div class="text-center mb-16">
-                <h1
-                    class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white"
-                >
-                    Kelas dan Sesi
-                </h1>
-                <p
-                    class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-                >
-                    Kami menyediakan beberapa kelas, seperti kelas member dan
-                    akademi. Serta, beberapa sesi, seperti sesi per-visit dan
-                    sesi private. Kami juga baru menyediakan member lapangan
-                    loh! Yuk buruan hubungi kontak WA kami jika ingin mendaftar
-                    member lapangan!
-                </p>
-            </div>
-
-            <!-- Cards -->
-            <div
-                class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto px-6"
-            >
-                <!-- Card Member -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/member.JPG"
-                        alt="Kelas Member"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Kelas Member
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Jadwal<br />
-                            Sabtu: 07:30 - 11:30<br />
-                            Ahad: 07:30 - 11:30
+            <!-- Contact Section -->
+            <section id="contact" class="section on-red bg-brand-red text-white">
+                <div class="wrap grid gap-12 lg:grid-cols-2">
+                    <div data-reveal>
+                        <h2 class="h-title">Hubungi Kami</h2>
+                        <p class="mt-5 max-w-md text-lg text-white/90">
+                            Ada pertanyaan atau butuh informasi lebih lanjut?
+                            Tim kami siap membantu Anda.
                         </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Rp500,000/bulan - 8 Sessions (Extend 1 Session 50rb)
-                        </a>
+                        <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+                            <div class="border-t-2 border-white/40 pt-4">
+                                <dt
+                                    class="flex items-center gap-2 font-display text-lg font-bold tracking-[0.04em] uppercase"
+                                >
+                                    <span
+                                        class="material-symbols-rounded"
+                                        aria-hidden="true"
+                                        >mail</span
+                                    >
+                                    Email
+                                </dt>
+                                <dd class="mt-1 break-all text-white/90">
+                                    segararcheryschool@gmail.com
+                                </dd>
+                            </div>
+                            <div class="border-t-2 border-white/40 pt-4">
+                                <dt
+                                    class="flex items-center gap-2 font-display text-lg font-bold tracking-[0.04em] uppercase"
+                                >
+                                    <span
+                                        class="material-symbols-rounded"
+                                        aria-hidden="true"
+                                        >call</span
+                                    >
+                                    Phone
+                                </dt>
+                                <dd class="mt-1 text-white/90">
+                                    0857-1752-9422 (Coach Riya)
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
-                </div>
 
-                <!-- Card Akademi -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/akademi.jpg"
-                        alt="Kelas Akademi"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Kelas Akademi
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Jadwal<br />
-                            Jum'at: 15:00 - 17:30<br />
-                            Sabtu: 07:30 - 11:30<br />
-                            Ahad: 07:30 - 11:30
-                        </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Rp600,000/bulan - 12 Sessions (Extend 1 Session
-                            50rb)
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card Pervisit -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/pervisit.jpg"
-                        alt="Sesi Pervisit"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Sesi Per-visit
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Bisa tentukan waktu latihannya dengan koordinasi
-                            melalui WA ya ^^
-                        </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Pinjam alat: 1 jam 60rb dan 2 jam 100rb<br />
-                            Alat sendiri: 1 jam 40rb dan 2 jam 70rb<br />
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card Private -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/private.jpg"
-                        alt="Sesi Private"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Sesi Private
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Bisa tentukan waktu latihannya dengan koordinasi
-                            melalui WA ya ^^
-                        </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Rp250,000/sesi latihan
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Member Lapangan -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/member_lapangan.webp"
-                        alt="Member Lapangan"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Member Lapangan
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Bisa latihan setiap hari!
-                        </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Rp600,000rb/bulan
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Fun Archery -->
-                <div
-                    class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 hover:scale-[1.02] duration-500 group border-b-4 border-blue-600"
-                >
-                    <img
-                        src="static/images/fun_archery.webp"
-                        alt="Member Lapangan"
-                        class="w-full h-72 object-cover group-hover:scale-105 transition duration-700"
-                    />
-                    <div
-                        class="absolute inset-0 bg-blue-900/60 flex flex-col items-center justify-center text-center px-6"
-                    >
-                        <span
-                            class="material-symbols-rounded text-white text-6xl mb-4 animate-bounce"
-                        >
-                            🏹
-                        </span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Fun Archery
-                        </h3>
-                        <p class="mt-3 text-sm text-gray-200 leading-relaxed">
-                            Bisa pilih salah satu jadwal!<br />
-                            Jum'at: 15:00 - 17:30<br />
-                            Sabtu: 07:30 - 11:30<br />
-                            Ahad: 07:30 - 11:30
-                        </p>
-                        <a
-                            class="mt-5 inline-block px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
-                            href="https://wa.me/6281285626568"
-                            target="_blank"
-                        >
-                            Rp300,000rb/bulan
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Coaches -->
-        <section
-            id="coaches"
-            class="py-20 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800"
-        >
-            <!-- Title -->
-            <div class="text-center mb-14">
-                <h1
-                    class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white"
-                >
-                    Coaches
-                </h1>
-                <p
-                    class="mt-3 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-                >
-                    Kami bangga memiliki coaches terbaik!
-                </p>
-            </div>
-
-            <!-- Marquee -->
-            <div class="relative overflow-hidden py-6">
-                <div id="list-coach" class="flex animate-marquee space-x-16">
-                    <!-- Foto -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Gallery -->
-        <section
-            id="gallery"
-            class="py-20 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800"
-        >
-            <div class="text-center mb-14">
-                <h1
-                    class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white"
-                >
-                    Dokumentasi
-                </h1>
-                <p
-                    class="mt-3 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-                >
-                    Koleksi momen terbaik & dokumentasi di Segar Archery School.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-8">
-                <div class="grid gap-4">
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_1.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_2.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_3.jpg"
-                            alt=""
-                        />
-                    </div>
-                </div>
-                <div class="grid gap-4">
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_4.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_5.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_6.jpg"
-                            alt=""
-                        />
-                    </div>
-                </div>
-                <div class="grid gap-4">
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_7.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_8.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_9.jpg"
-                            alt=""
-                        />
-                    </div>
-                </div>
-                <div class="grid gap-4">
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_10.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_11.jpg"
-                            alt=""
-                        />
-                    </div>
-                    <div>
-                        <img
-                            class="h-full object-cover max-w-full rounded-lg shadow-sm"
-                            src="static/images/gallery_segar/foto_12.jpg"
-                            alt=""
-                        />
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Location -->
-        <section
-            id="location"
-            class="py-20 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800"
-        >
-            <div class="text-center mb-14">
-                <h1
-                    class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white"
-                >
-                    Lokasi
-                </h1>
-                <p
-                    class="mt-3 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-                >
-                    Kunjungi kantor pusat & field office kami untuk pelayanan
-                    langsung dan konsultasi.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-1 gap-10 max-w-6xl mx-auto px-6">
-                <div
-                    class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 duration-500 border border-blue-100 dark:border-gray-700"
-                >
-                    <div class="relative">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4937.9751433020365!2d106.72218799999999!3d-6.142938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7b869dedbf9%3A0xa0e1674f66820a0!2sSegar%20Archery%20School%20%2F%20Sekolah%20Memanah%20Segar!5e1!3m2!1sid!2sid!4v1774755796031!5m2!1sid!2sid"
-                            class="w-full h-72"
-                            style="border: 0"
-                            allowfullscreen=""
-                            loading="lazy"
-                        >
-                        </iframe>
-                        <span
-                            class="absolute top-4 right-4 bg-blue-600 text-white text-xs px-3 py-1 rounded-full shadow"
-                            >Segar Archery School</span
-                        >
-                    </div>
-                    <div class="p-6">
-                        <h2
-                            class="text-xl font-bold text-gray-800 dark:text-white mb-2"
-                        >
-                            Segar Archery School
-                        </h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4">
-                            Bambu Larangan Pengasingan, RT.9/RW.8, Kalideres,
-                            Kec. Kalideres, Kota Jakarta Barat, Daerah Khusus
-                            Ibukota Jakarta 11730.
-                        </p>
-                        <a
-                            href="https://maps.app.goo.gl/N33qVMf3f66VcBWZA"
-                            target="_blank"
-                            class="inline-flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-                        >
-                            <span class="material-symbols-rounded">map</span>
-                            <span>Lihat di Maps</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section
-            id="contact"
-            class="relative py-20 bg-gradient-to-br from-blue-100 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"
-        >
-            <div class="max-w-7xl mx-auto px-6">
-                <!-- Title -->
-                <div class="text-center mb-14">
-                    <h2
-                        class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white"
-                    >
-                        Hubungi Kami
-                    </h2>
-                    <p
-                        class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
-                    >
-                        Ada pertanyaan atau butuh informasi lebih lanjut? Tim
-                        kami siap membantu Anda.
-                    </p>
-                </div>
-
-                <!-- Contact Content -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     <!-- Contact Form -->
                     <div
-                        class="backdrop-blur-md bg-white/80 dark:bg-gray-800/80 shadow-xl rounded-2xl p-8 border border-blue-200 dark:border-gray-700"
+                        class="rounded-brand bg-white p-6 text-ink sm:p-8"
+                        data-reveal
                     >
-                        <form class="space-y-6">
-                            <!-- Name -->
+                        <form id="contact-form" class="space-y-6">
                             <div>
                                 <label
                                     for="name"
-                                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                                    class="block text-sm font-semibold"
                                     >Full Name</label
                                 >
                                 <input
@@ -1469,200 +1498,138 @@
                                     id="name"
                                     maxlength="100"
                                     required
-                                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-700 dark:text-white"
+                                    class="field"
                                 />
                             </div>
-
-                            <!-- Message -->
                             <div>
                                 <label
                                     for="message"
-                                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                                    class="block text-sm font-semibold"
                                     >Message</label
                                 >
                                 <textarea
                                     id="message"
                                     rows="5"
                                     required
-                                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-700 dark:text-white"
+                                    class="field"
                                 ></textarea>
                             </div>
-
-                            <!-- Buttons -->
-                            <div class="flex space-x-4">
-                                <!-- WhatsApp -->
-                                <a
-                                    href="https://wa.me/6281285626568"
-                                    target="_blank"
-                                    class="flex items-center justify-center px-5 py-3 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 transition space-x-2 w-full"
-                                >
-                                    <i
-                                        class="fa-brands fa-whatsapp text-xl"
-                                    ></i>
-                                    <span>Chat via WhatsApp</span>
-                                </a>
-                            </div>
+                            <button type="submit" class="btn btn-dark w-full">
+                                <i
+                                    class="fa-brands fa-whatsapp text-xl"
+                                    aria-hidden="true"
+                                ></i>
+                                <span>Chat via WhatsApp</span>
+                            </button>
                         </form>
                     </div>
-
-                    <!-- Contact Info -->
-                    <div class="space-y-6">
-                        <!-- Info Cards -->
-                        <div
-                            class="p-6 rounded-xl shadow bg-white dark:bg-gray-800 hover:shadow-lg transition border-l-4 border-blue-500"
-                        >
-                            <span
-                                class="material-symbols-rounded text-blue-600 text-3xl"
-                                >mail</span
-                            >
-                            <h4
-                                class="font-semibold text-lg text-gray-800 dark:text-white mt-2"
-                            >
-                                Email
-                            </h4>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                segararcheryschool@gmail.com
-                            </p>
-                        </div>
-
-                        <div
-                            class="p-6 rounded-xl shadow bg-white dark:bg-gray-800 hover:shadow-lg transition border-l-4 border-blue-500"
-                        >
-                            <span
-                                class="material-symbols-rounded text-blue-600 text-3xl"
-                                >call</span
-                            >
-                            <h4
-                                class="font-semibold text-lg text-gray-800 dark:text-white mt-2"
-                            >
-                                Phone
-                            </h4>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                0857-1752-9422 (Coach Riya)
-                            </p>
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
         <!-- Footer -->
-        <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white">
-            <div class="max-w-7xl mx-auto px-6 py-8">
-                <!-- Brand -->
-                <div class="flex flex-col items-center text-center">
+        <footer class="bg-ink text-white">
+            <div class="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_2fr]">
+                <div>
                     <img
-                        src="static/images/logo_transparant.png"
-                        class="h-12 mb-3"
+                        src="/static/images/logo_transparant.png"
+                        class="h-14 w-14"
+                        width="56"
+                        height="56"
                         alt="Logo Segar Archery"
+                        loading="lazy"
                     />
-                    <h2 class="text-xl font-bold">Segar Archery School</h2>
-                    <p class="mt-2 text-blue-200 text-sm max-w-md">
+                    <p
+                        class="mt-4 font-display text-3xl font-extrabold uppercase"
+                    >
+                        Segar Archery School
+                    </p>
+                    <p
+                        class="mt-1 font-display text-xl font-bold tracking-[0.04em] text-brand-yellow uppercase"
+                    >
                         Give the best, WIN!!!
                     </p>
-                </div>
-
-                <!-- Links & Contact -->
-                <div
-                    class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left md:max-w-3xl mx-auto"
-                >
-                    <!-- Quick Links -->
-                    <div>
-                        <h3
-                            class="text-lg font-semibold mb-3 text-center md:text-left text-blue-100"
+                    <div class="mt-6 flex gap-2">
+                        <a
+                            href="https://www.tiktok.com/@segararchery"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="TikTok Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Navigation
-                        </h3>
-                        <ul
-                            class="space-y-2 text-center md:text-left text-blue-50"
+                            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://www.instagram.com/segar.archery/"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="Instagram Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            <li>
-                                <a
-                                    href="/#about"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >About</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#kelas"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Class/Session</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#coaches"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Coaches</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#contact"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Contact</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact -->
-                    <div>
-                        <h2
-                            class="text-lg font-semibold mb-3 text-center md:text-left text-blue-100"
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://wa.me/6281285626568"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="WhatsApp Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Kunjungi Kami
-                        </h2>
-                        <p class="text-blue-50">
-                            Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
-                            Petukangan Utara,<br />
-                            Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
-                            Ibukota Jakarta 12260.
-                        </p>
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Social Media -->
-                <div class="flex justify-center space-x-4 mt-8">
-                    <a
-                        href="https://www.tiktok.com/@segararchery"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
                     >
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                    <a
-                        href="https://www.instagram.com/segar.archery/"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
-                    >
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a
-                        href="https://wa.me/6281285626568"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
-                    >
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
+                        Navigation
+                    </h2>
+                    <ul class="mt-3">
+                        <li>
+                            <a href="/#about" class="page-link inline-block py-2 hover:text-brand-yellow">About</a>
+                        </li>
+                        <li>
+                            <a href="/#kelas" class="page-link inline-block py-2 hover:text-brand-yellow">Class/Session</a>
+                        </li>
+                        <li>
+                            <a href="/#coaches" class="page-link inline-block py-2 hover:text-brand-yellow">Coaches</a>
+                        </li>
+                        <li>
+                            <a href="/#contact" class="page-link inline-block py-2 hover:text-brand-yellow">Contact</a>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Bottom -->
-                <div
-                    class="border-t border-white/20 mt-6 pt-4 text-center text-sm text-blue-200"
-                >
-                    © 2025
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
+                    >
+                        Kunjungi Kami
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-white/90">
+                        Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
+                        Petukangan Utara,<br />
+                        Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
+                        Ibukota Jakarta 12260.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/15">
+                <p class="wrap py-5 text-sm text-muted-dark">
+                    © <span id="year">2026</span>
                     <span class="font-semibold text-white"
                         >Segar Archery School™</span
                     >. All Rights Reserved.
-                </div>
+                </p>
             </div>
         </footer>
+
         <!-- Flowbite JS -->
         <script src="/static/js/bundle.js"></script>
         <script>
-            // COACHES
+            // COACHES — satu kali saja, digeser manual
             const coaches = [
                 "coach1.jpg",
                 "coach2.jpg",
@@ -1671,47 +1638,70 @@
                 "coach5.jpg",
                 "coach6.webp",
             ];
+            // Contact form: open WhatsApp with the visitor's name and message.
+            document
+                .getElementById("contact-form")
+                .addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("name").value.trim();
+                    const msg = document.getElementById("message").value.trim();
+                    const text = `Halo Segar Archery, saya ${name}.\n\n${msg}`;
+                    window.open(
+                        "https://wa.me/6281285626568?text=" + encodeURIComponent(text),
+                        "_blank",
+                        "noopener",
+                    );
+                });
+            document.getElementById("year").textContent = new Date().getFullYear();
 
-            // container tempat hasilnya akan dimasukkan
+            // Open 2027 countdown (Jakarta time); hidden once the event has ended.
+            (() => {
+                const el = document.getElementById("open-countdown");
+                const start = new Date("2027-01-22T00:00:00+07:00");
+                const end = new Date("2027-01-25T00:00:00+07:00");
+                const now = new Date();
+                if (now >= end) return;
+                const days = Math.ceil((start - now) / 86400000);
+                el.textContent = now >= start ? "Sedang berlangsung" : `${days} hari lagi`;
+                el.classList.remove("hidden");
+            })();
             const container = document.getElementById("list-coach");
+            coaches.forEach((file, i) => {
+                const li = document.createElement("li");
+                li.className = "swiper-slide overflow-hidden rounded-brand bg-white/5";
+                const img = document.createElement("img");
+                img.src = `/static/images/${file}`;
+                img.alt = `Coach Segar Archery School ${i + 1}`;
+                img.loading = "lazy";
+                img.className = "aspect-[4/5] w-full object-cover";
+                li.appendChild(img);
+                container.appendChild(li);
+            });
+            // Coaches loop (Swiper from the bundle); no autoplay under reduced motion.
+            new Swiper("#coach-swiper", {
+                loop: true,
+                speed: 700,
+                spaceBetween: 16,
+                slidesPerView: 1.35,
+                breakpoints: { 640: { slidesPerView: 2.3 }, 1024: { slidesPerView: 3.3 } },
+                autoplay: matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ? false
+                    : { delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true },
+                a11y: { enabled: true },
+            });
 
-            for (let i = 0; i < 3; i++) {
-                // ulang 3x → total 15 elemen
-                for (let j = 0; j < coaches.length; j++) {
-                    const img = document.createElement("img");
-                    img.src = `static/images/${coaches[j]}`;
-                    img.alt = coaches[j];
-                    img.className =
-                        "h-156 object-contain transition duration-300";
-                    container.appendChild(img);
-                }
-            }
-
-            // Slide carousel
-            // Header element
+            // Slide carousel (Flowbite)
             const headerSlideElm = document.getElementById("header-slide");
-
-            // Slide items
             const slideItem = [
-                {
-                    position: 0,
-                    el: document.getElementById("slide-1"),
-                },
-                {
-                    position: 1,
-                    el: document.getElementById("slide-2"),
-                },
+                { position: 0, el: document.getElementById("slide-1") },
+                { position: 1, el: document.getElementById("slide-2") },
             ];
-
-            // Option for slide carousel
             const slideOptions = {
                 defaultPosition: 1,
                 interval: 10000,
-
                 indicators: {
-                    activeClasses: "bg-white dark:bg-gray-800",
-                    inactiveClasses:
-                        "bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800",
+                    activeClasses: "is-active",
+                    inactiveClasses: "is-idle",
                     items: [
                         {
                             position: 0,
@@ -1724,23 +1714,13 @@
                     ],
                 },
             };
-
-            // instance options object
-            const slideInstanceOptions = {
-                id: "header-slide",
-                override: true,
-            };
-
-            // Init Header Slide Carousel
+            const slideInstanceOptions = { id: "header-slide", override: true };
             const headerSlideCarousel = new Carousel(
                 headerSlideElm,
                 slideItem,
                 slideOptions,
                 slideInstanceOptions,
             );
-
-            // Start the carousel cycle
-            // headerSlideCarousel.cycle();
         </script>
     </body>
 </html>

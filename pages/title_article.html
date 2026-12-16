@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,8 +10,6 @@
             type="image/x-icon"
             href="/static/images/favicon.ico"
         />
-        <!-- Local CSS -->
-        <link rel="stylesheet" href="static/css/style.css" />
         <!-- Font Awesome -->
         <link
             rel="stylesheet"
@@ -34,41 +32,72 @@
             }
         </style>
 
+        <link
+            rel="preload"
+            href="/static/fonts/barlow-condensed-latin-800-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/static/fonts/barlow-latin-400-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
         <!-- Tailwind -->
         <link rel="stylesheet" href="/static/css/tailwind.css" />
     </head>
-    <body class="bg-white dark:bg-gray-900">
+    <body>
         <!-- Navbar -->
+        <a
+            href="#main"
+            class="btn btn-primary fixed top-3 left-3 z-[200] -translate-y-24 focus:translate-y-0"
+            >Lewati ke konten</a
+        >
+        <!-- Announcement: Segar Archery Open 2027 (remove after the event) -->
+        <a
+            href="/pages/open_2027.html"
+            class="block bg-brand-yellow text-ink hover:bg-[#ffcf3f]"
+        >
+            <span class="wrap flex min-h-11 items-center justify-center gap-x-2 py-2 text-center text-sm font-semibold">
+                <span class="font-display text-base font-extrabold tracking-[0.02em] uppercase">Segar Archery Open 2027</span>
+                <span class="hidden sm:inline" aria-hidden="true">·</span>
+                <span class="hidden sm:inline">22 - 24 Januari 2027</span>
+                <span class="underline underline-offset-4">Info &amp; daftar</span>
+                <span aria-hidden="true">&rarr;</span>
+            </span>
+        </a>
         <nav
-            class="bg-blue-600 border-blue-200 dark:bg-blue-900 dark:border-blue-700 sticky w-full top-0 z-100 shadow-sm"
+            class="sticky top-0 z-100 w-full border-b border-line bg-white/95 backdrop-blur-sm"
         >
             <div
-                class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
+                class="wrap flex flex-wrap items-center justify-between py-3"
             >
-                <a
-                    href="/#"
-                    class="flex items-center space-x-3 rtl:space-x-reverse"
-                >
+                <a href="/#" class="flex items-center gap-3">
                     <img
                         src="/static/images/logo_transparant.png"
-                        class="h-8"
+                        class="h-10 w-10"
+                        width="40"
+                        height="40"
                         alt="Segar Archery Logo"
                     />
                     <span
-                        class="self-center text-2xl font-semibold whitespace-nowrap text-white hidden sm:block"
+                        class="hidden font-display text-2xl font-extrabold tracking-[0.02em] whitespace-nowrap uppercase lg:block"
                         >Segar Archery School</span
                     >
                 </a>
                 <button
                     data-collapse-toggle="navbar-dropdown"
                     type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-100 rounded-lg md:hidden hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:text-gray-300 dark:hover:bg-blue-800 dark:focus:ring-blue-600"
+                    class="inline-flex h-12 w-12 items-center justify-center rounded-brand text-ink hover:bg-mist md:hidden"
                     aria-controls="navbar-dropdown"
                     aria-expanded="false"
                 >
                     <span class="sr-only">Open main menu</span>
                     <svg
-                        class="w-5 h-5 text-white"
+                        class="h-5 w-5"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -76,8 +105,7 @@
                     >
                         <path
                             stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            stroke-linecap="square"
                             stroke-width="2"
                             d="M1 1h15M1 7h15M1 13h15"
                         />
@@ -88,36 +116,23 @@
                     id="navbar-dropdown"
                 >
                     <ul
-                        class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:bg-transparent md:border-none md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 dark:bg-gray-800 md:dark:bg-transparent dark:border-gray-700 md:dark:border-none"
+                        class="mt-3 flex flex-col border-t border-line pt-2 md:mt-0 md:flex-row md:items-center md:gap-7 md:border-0 md:pt-0"
                     >
                         <li>
                             <a
-                                href="/#"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
-                                aria-current="page"
+                                href="/"
+                                class="page-link nav-link"
+                                
                                 >Home</a
                             >
                         </li>
                         <li>
-                            <a
-                                href="https://forms.gle/xzn8dWAqPaP1jZ2g8"
-                                target="_blank"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
-                                aria-current="page"
-                                >Pendaftaran</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="/#about"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
+                            <a href="/#about" class="page-link nav-link"
                                 >About</a
                             >
                         </li>
                         <li>
-                            <a
-                                href="/#kelas"
-                                class="page-link block py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 dark:text-white md:dark:hover:text-blue-300 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent transition"
+                            <a href="/#kelas" class="page-link nav-link"
                                 >Class/Session</a
                             >
                         </li>
@@ -126,11 +141,11 @@
                             <button
                                 id="dropdownNavbarLink"
                                 data-dropdown-toggle="dropdownNavbar"
-                                class="flex items-center justify-between w-full py-2 px-3 text-gray-900 md:text-white rounded-sm hover:bg-blue-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-200 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-300 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent cursor-pointer transition"
+                                class="nav-link flex w-full cursor-pointer items-center justify-between md:w-auto"
                             >
                                 More
                                 <svg
-                                    class="w-2.5 h-2.5 ms-2.5"
+                                    class="ms-2 h-2.5 w-2.5"
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
@@ -138,8 +153,6 @@
                                 >
                                     <path
                                         stroke="currentColor"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
                                         stroke-width="2"
                                         d="m1 1 4 4 4-4"
                                     />
@@ -148,63 +161,72 @@
                             <!-- Dropdown menu -->
                             <div
                                 id="dropdownNavbar"
-                                class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700 dark:divide-gray-600"
+                                class="z-10 hidden w-60 rounded-brand border border-line bg-white shadow-lift"
                             >
                                 <ul
-                                    class="py-2 text-sm text-gray-700 dark:text-gray-400"
-                                    aria-labelledby="dropdownLargeButton"
+                                    class="py-2 text-base"
+                                    aria-labelledby="dropdownNavbarLink"
                                 >
                                     <li>
                                         <a
                                             href="/#coaches"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Coaches</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/#gallery"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Gallery</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/#location"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Location</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/#contact"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Contact</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/data-member.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Data Athlete</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/articles.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Articles</a
                                         >
                                     </li>
                                     <li>
                                         <a
                                             href="/pages/championship_2026.html"
-                                            class="page-link block px-4 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-600 dark:hover:text-white transition"
+                                            class="page-link block px-4 py-3 hover:bg-mist hover:text-brand-red"
                                             >Segar Archery Championship 2026</a
                                         >
                                     </li>
                                 </ul>
                             </div>
+                        </li>
+                        <li class="pt-3 pb-2 md:p-0">
+                            <a
+                                href="https://forms.gle/xzn8dWAqPaP1jZ2g8"
+                                target="_blank"
+                                rel="noopener"
+                                class="page-link btn btn-primary w-full md:w-auto md:min-h-11 md:px-5 md:text-base"
+                                >Pendaftaran</a
+                            >
                         </li>
                     </ul>
                 </div>
@@ -212,171 +234,169 @@
         </nav>
 
         <!-- Content -->
-        <section
-            class="my-10 w-full max-w-screen-md overflow-hidden h-auto p-5 block mx-auto"
-        >
+        <section id="main" class="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 md:py-16">
             <!-- Title -->
-            <div class="max-w-6xl mx-auto px-6 lg:px-8">
-                <div class="text-center mb-16">
+            <div>
+                <div class="mb-16">
                     <!-- Article Title -->
                     <div
-                        class="flex flex-wrap justify-center gap-3 mt-4"
+                        class="flex flex-wrap gap-3"
                         id="article-title"
                     >
                         <div
-                            class="h-10 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
+                            class="h-10 bg-line rounded-brand w-60 animate-pulse"
                         ></div>
                         <div
-                            class="h-10 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
+                            class="h-10 bg-line rounded-brand w-20 animate-pulse"
                         ></div>
                         <div
-                            class="h-10 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
+                            class="h-10 bg-line rounded-brand w-40 animate-pulse"
                         ></div>
                         <div
-                            class="h-10 bg-gray-200 rounded w-96 dark:bg-gray-700 animate-pulse"
+                            class="h-10 bg-line rounded-brand w-96 animate-pulse"
                         ></div>
 
                         <!--  -->
                         <h1
-                            class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white margin"
+                            class="h-title"
                         ></h1>
                     </div>
 
                     <!-- Article image -->
                     <div
-                        class="w-full h-auto my-5 rounded-xl overflow-hidden shadow-lg"
+                        class="my-6 h-auto w-full overflow-hidden rounded-brand"
                         id="article-image"
                     >
                         <div
-                            class="h-96 bg-gray-200 rounded w-full dark:bg-gray-700 animate-pulse"
+                            class="h-96 bg-line rounded-brand w-full animate-pulse"
                         ></div>
                     </div>
 
                     <!-- Article published date -->
                     <div id="article-published">
                         <div
-                            class="h-5 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
+                            class="h-5 bg-line rounded-brand w-32 animate-pulse"
                         ></div>
                     </div>
 
                     <!-- Article content -->
                     <div
                         id="article-content"
-                        class="text-2xl text-justify my-5 dark:text-sky-100 text-blue-800 flex flex-col gap-5 border-b border-gray-200 dark:border-gray-700 pb-5"
+                        class="article-body my-6 flex flex-col gap-5 border-b border-line pb-8 text-lg leading-relaxed text-ink"
                     >
                         <!-- Skeleton loading -->
                         <div class="flex flex-wrap gap-3">
                             <div
-                                class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-20 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-40 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-30 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-60 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-72 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-56 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-24 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-32 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-44 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                        </div>
-                        <div
-                            class="h-8 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
-                        ></div>
-                        <div class="flex flex-wrap gap-3">
-                            <div
-                                class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
-                            ></div>
-                            <div
-                                class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-64 animate-pulse"
                             ></div>
                         </div>
                         <div
-                            class="h-8 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                            class="h-8 bg-line rounded-brand w-64 animate-pulse"
                         ></div>
                         <div class="flex flex-wrap gap-3">
                             <div
-                                class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-20 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-40 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-30 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-60 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-72 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-56 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-24 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-32 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-44 animate-pulse"
                             ></div>
                             <div
-                                class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                                class="h-6 bg-line rounded-brand w-64 animate-pulse"
+                            ></div>
+                        </div>
+                        <div
+                            class="h-8 bg-line rounded-brand w-64 animate-pulse"
+                        ></div>
+                        <div class="flex flex-wrap gap-3">
+                            <div
+                                class="h-6 bg-line rounded-brand w-20 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-40 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-30 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-60 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-72 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-56 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-24 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-32 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-44 animate-pulse"
+                            ></div>
+                            <div
+                                class="h-6 bg-line rounded-brand w-64 animate-pulse"
                             ></div>
                         </div>
                     </div>
 
                     <!-- Article sources -->
                     <div
-                        class="text-2xl text-justify my-5 dark:text-sky-100 text-blue-800 flex flex-col gap-5"
+                        class="my-6 flex flex-col gap-5 text-ink"
                     >
                         <!-- source title -->
                         <div id="source-title">
                             <div
-                                class="h-8 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                                class="h-8 bg-line rounded-brand w-64 animate-pulse"
                             ></div>
                         </div>
 
@@ -384,98 +404,98 @@
                         <div class="space-y-6" id="source-list">
                             <div class="flex flex-wrap gap-3">
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-20 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-40 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-30 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-60 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-72 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-56 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-24 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-32 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-44 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                            </div>
-                            <div class="flex flex-wrap gap-3">
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
-                                ></div>
-                                <div
-                                    class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-64 animate-pulse"
                                 ></div>
                             </div>
                             <div class="flex flex-wrap gap-3">
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-20 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-20 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-40 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-40 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-30 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-30 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-60 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-60 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-72 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-72 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-56 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-56 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-24 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-24 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-32 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-32 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-44 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-44 animate-pulse"
                                 ></div>
                                 <div
-                                    class="h-6 bg-gray-200 rounded w-64 dark:bg-gray-700 animate-pulse"
+                                    class="h-6 bg-line rounded-brand w-64 animate-pulse"
+                                ></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <div
+                                    class="h-6 bg-line rounded-brand w-20 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-40 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-30 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-60 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-72 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-56 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-24 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-32 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-44 animate-pulse"
+                                ></div>
+                                <div
+                                    class="h-6 bg-line rounded-brand w-64 animate-pulse"
                                 ></div>
                             </div>
                         </div>
@@ -485,101 +505,104 @@
         </section>
 
         <!-- Footer -->
-        <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white">
-            <div class="max-w-7xl mx-auto px-6 py-8">
-                <!-- Brand -->
-                <div class="flex flex-col items-center text-center">
+        <footer class="bg-ink text-white">
+            <div class="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_2fr]">
+                <div>
                     <img
                         src="/static/images/logo_transparant.png"
-                        class="h-12 mb-3"
+                        class="h-14 w-14"
+                        width="56"
+                        height="56"
                         alt="Logo Segar Archery"
+                        loading="lazy"
                     />
-                    <h2 class="text-xl font-bold">Segar Archery School</h2>
-                    <p class="mt-2 text-blue-200 text-sm max-w-md">
+                    <p
+                        class="mt-4 font-display text-3xl font-extrabold uppercase"
+                    >
+                        Segar Archery School
+                    </p>
+                    <p
+                        class="mt-1 font-display text-xl font-bold tracking-[0.04em] text-brand-yellow uppercase"
+                    >
                         Give the best, WIN!!!
                     </p>
-                </div>
-
-                <!-- Links & Contact -->
-                <div
-                    class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left md:max-w-3xl mx-auto"
-                >
-                    <!-- Quick Links -->
-                    <div>
-                        <h3
-                            class="text-lg font-semibold mb-3 text-center md:text-left text-blue-100"
+                    <div class="mt-6 flex gap-2">
+                        <a
+                            href="https://www.tiktok.com/@segararchery"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="TikTok Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Navigation
-                        </h3>
-                        <ul class="space-y-2 text-center md:text-left text-blue-50">
-                            <li>
-                                <a
-                                    href="/#about"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >About</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#kelas"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Class/Session</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#coaches"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Coaches</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/#contact"
-                                    class="page-link hover:text-yellow-400 transition"
-                                    >Contact</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact -->
-                    <div>
-                        <h2
-                            class="text-lg font-semibold mb-3 text-center md:text-left text-blue-100"
+                            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://www.instagram.com/segar.archery/"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="Instagram Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
                         >
-                            Kunjungi Kami
-                        </h2>
-                        <p class="text-blue-50">
-                            Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
-                            Petukangan Utara,<br />
-                            Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
-                            Ibukota Jakarta 12260.
-                        </p>
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a
+                            href="https://wa.me/6281285626568"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="WhatsApp Segar Archery"
+                            class="flex h-12 w-12 items-center justify-center rounded-brand bg-white/10 transition-colors hover:bg-brand-yellow hover:text-ink"
+                        >
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Social Media -->
-                <div class="flex justify-center space-x-4 mt-8">
-                    <a
-                        href="https://www.tiktok.com/@segararchery"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
                     >
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                    <a
-                        href="https://www.instagram.com/segar.archery/"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
+                        Navigation
+                    </h2>
+                    <ul class="mt-3">
+                        <li>
+                            <a href="/#about" class="page-link inline-block py-2 hover:text-brand-yellow">About</a>
+                        </li>
+                        <li>
+                            <a href="/#kelas" class="page-link inline-block py-2 hover:text-brand-yellow">Class/Session</a>
+                        </li>
+                        <li>
+                            <a href="/#coaches" class="page-link inline-block py-2 hover:text-brand-yellow">Coaches</a>
+                        </li>
+                        <li>
+                            <a href="/#contact" class="page-link inline-block py-2 hover:text-brand-yellow">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2
+                        class="font-display text-lg font-bold tracking-[0.08em] text-muted-dark uppercase"
                     >
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a
-                        href="https://wa.me/6281285626568"
-                        target="_blank"
-                        class="w-9 h-9 flex items-center justify-center bg-white/10 rounded-full hover:bg-yellow-400 hover:text-blue-900 transition transform hover:scale-110"
-        <-- Flowbite JS -->
+                        Kunjungi Kami
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-white/90">
+                        Jl. H. Muchtar Raya Muta Raya No.28, RT.8/RW.8,
+                        Petukangan Utara,<br />
+                        Kec. Kembangan, Kota Jakarta Barat, Daerah Khusus
+                        Ibukota Jakarta 12260.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/15">
+                <p class="wrap py-5 text-sm text-muted-dark">
+                    © 2025
+                    <span class="font-semibold text-white"
+                        >Segar Archery School™</span
+                    >. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+        <!-- Flowbite JS -->
         <script src="/static/js/bundle.js"></script>
         <script>
             // Get url param
@@ -629,12 +652,12 @@
 
             // Image
             function imageProcessor(data) {
-                return `<img src="${data.src}" alt="${data.alt}" class="w-full h-auto my-1 rounded-xl">`;
+                return `<img src="${data.src}" alt="${data.alt}" class="w-full h-auto my-1 rounded-brand">`;
             }
 
             // heading
             function headingProcessor(data) {
-                return `<h${data.level} class="font-bold">${data.text}</h${data.level}>`;
+                return `<h${data.level} class="mt-4 font-display text-2xl leading-tight font-bold uppercase">${data.text}</h${data.level}>`;
             }
 
             // list
@@ -726,15 +749,18 @@
                         articleData = data.find(
                             (articleSlug) => articleSlug.slug === article,
                         );
+                        // No or unknown ?article= : go to the article list instead of a stuck loader.
+                        if (!articleData)
+                            return location.replace("/pages/articles.html");
                         // Load the data
                         // Title
-                        articleTitle.innerHTML = `<h1 class="mt-4 text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white margin">${articleData.title}</h1>`;
+                        articleTitle.innerHTML = `<h1 class="font-display text-4xl leading-[1.02] font-extrabold text-ink md:text-5xl">${articleData.title}</h1>`;
 
                         // Image Cover
                         articleImage.innerHTML = `<img src="${articleData.cover_image}" alt="${articleData.title}" class="w-full h-auto">`;
 
                         // Published
-                        articlePublished.innerHTML = `<p class="text-left dark:text-sky-100 text-sky-500">${articleData.published_at}</p>`;
+                        articlePublished.innerHTML = `<p class="text-left text-muted">${articleData.published_at}</p>`;
 
                         // Article content
                         articleContent.innerHTML = loadArticleData(
@@ -742,7 +768,7 @@
                         );
 
                         // Source title
-                        sourceTitle.innerHTML = `<h2 class="font-bold">Sumber</h2>`;
+                        sourceTitle.innerHTML = `<h2 class="font-display text-2xl font-bold uppercase">Sumber</h2>`;
 
                         // Source list
                         sourceList.innerHTML = loadArticleReference(
