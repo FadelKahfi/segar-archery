@@ -18,3 +18,10 @@ _site/
 Gemfile.lock
 
 node_modules
+# Locally installed agent skills
+.agents/
+.claude/skills/
+skills-lock.json
+.claude/agents/
+.claude/settings.local.json
+.codex/
